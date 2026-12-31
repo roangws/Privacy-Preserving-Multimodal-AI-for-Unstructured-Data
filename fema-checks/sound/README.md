@@ -47,3 +47,13 @@ The original measurement launched the five folds concurrently on one Apple M5 Pr
 ## IEMOCAP engineering check plan
 
 B31 and B34. In the absence of an authorized release, test only whether an evaluation pipeline can keep paired audio and face features aligned and hold entire sessions and speakers apart. Use artificial records only. No attempt to infer, simulate or report actual IEMOCAP accuracy. Test five two-speaker sessions and three partitions per rotation. Require one evaluation appearance per utterance, strict identity and session agreement, four specified categories with explicit treatment of excited and ambiguous cases, unweighted recall and top-1 arithmetic. Exercise all nine training paths, including encrypted summation, on one artificial split. Reject deliberately altered joins, overlaps, missing labels, nonfinite inputs and scoring errors. Stop on any failed invariant or sum error at least 0.00001. Limit to one CPU worker and one addition process for 120 seconds on AC with normal resource status before 13:40 Pacific. Record diagnostics only.
+
+### Artificial-session results
+
+[Fixture code](iemocap_fixture.py) · [Checks only](iemocap-checks.csv)
+
+We created 360 artificial records in five sessions with ten invented speakers. The fixture retained 300 records, merged the artificial excited label into happy and excluded 60 ambiguous examples. It used anger, sadness, neutral and happy categories. Every retained artificial utterance appeared in evaluation once across the five rotations. Session and speaker sets were disjoint across fitting, validation and evaluation in each rotation. Twelve malformed joins, partitions and scoring inputs plus one nonfinite feature case were rejected.
+
+A single artificial split exercised all nine training paths, including 120 encrypted additions at the update level. The data have no intended relationship to participant performance. These checks yield no IEMOCAP results. A future real evaluation requires [USC access](https://sail.usc.edu/iemocap/release_form.php) and compliance with the applicable research agreement, including any required consultation. No participant data were retrieved or shared.
+
+Run `python3 fema-checks/sound/iemocap_fixture.py` for the standard-library checks or append `--exercise` in the pinned training environment for the synthetic training path.

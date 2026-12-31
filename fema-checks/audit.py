@@ -82,6 +82,13 @@ def views():
     sound = execute("sound", "audit_sound.py")
     require("135 fits, 30105 class rows, 11 rejections" in sound, "VGGSound checks")
     print(sound)
+    fixture = execute("sound", "iemocap_fixture.py")
+    require("5 rotations, 12 rejections" in fixture, "Synthetic session checks")
+    with (ROOT / 'sound/iemocap-checks.csv').open() as stream:
+        records_session = list(csv.reader(stream))
+        require(len(records_session) == 2 and records_session[1] == "360 300 60 5 12 1 9 120".split(),
+                "Synthetic session test record")
+    print(fixture)
     primary = execute("comparison", "primary.py", "--test")
     paired = execute("comparison", "paired.py", "--test")
     require("20 rejections" in primary and "44 rejection checks" in paired, "Comparison checks")
@@ -217,6 +224,8 @@ fema-checks/real/large.json
 fema-checks/real/large-summary.csv
 fema-checks/requirements.txt
 fema-checks/sound/PLAN.md
+fema-checks/sound/iemocap_fixture.py
+fema-checks/sound/iemocap-checks.csv
 fema-checks/sound/README.md
 fema-checks/sound/prepare.py
 fema-checks/sound/train.py
