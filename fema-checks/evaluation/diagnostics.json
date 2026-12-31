@@ -1,0 +1,24 @@
+{
+  "invalid_assignments_rejected": 10,
+  "invalid_score_inputs_rejected": 12,
+  "multilabel": {
+    "entry_agreement": "3/4",
+    "exact_match": "1/2",
+    "fn": 2,
+    "fp": 1,
+    "micro_f1": "8/11",
+    "tp": 4
+  },
+  "rotation": {
+    "folds": 5,
+    "rows": 20,
+    "sources": 10,
+    "test_appearances": 20
+  },
+  "row_only_missed_split_source": true,
+  "scope": "synthetic scoring and partition checks only",
+  "single_label": {
+    "mean_recall": "1/2",
+    "top_one": "5/7"
+  }
+}

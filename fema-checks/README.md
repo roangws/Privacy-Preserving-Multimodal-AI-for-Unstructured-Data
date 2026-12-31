@@ -2,6 +2,10 @@
 
 These synthetic checks examine individual components independently of the earlier movie classification pilot. No original FEMA training records, private datasets, keys, model weights or manuscript files are included.
 
+## Scoring and source groups
+
+[Protocol, results and verification](evaluation/README.md) compare score definitions on identical predictions and test whether related rows cross partition boundaries.
+
 ## Gaussian release accounting
 
 [Protocol, results and verification](accounting/README.md) cover a public release schedule, omitted queries and invalid traces.
