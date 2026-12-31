@@ -145,3 +145,7 @@ A [separate artificial-session plan](sound/README.md#iemocap-engineering-check-p
 ## Communication in the matched experiments · 31 December 2026
 
 [Payload audit](rebuild/PAYLOAD.md) reconciled all 280 records. In the 24-step encrypted adaptive comparison at the stricter bound, median combined uploads and one aggregate reply totaled 87.48 MB per movie fit and 262.46 MB per sound fit. Four-step fits used 14.58 and 43.74 MB. The fit counters cover 2,560 encrypted updates. These are serialized payloads in a local simulation. The schedule comparison gives no network latency, matched runtime or speedup estimate.
+
+## Prospective release inventory · 31 December 2026
+
+[Design arithmetic only](rebuild/RELEASE.md). A possible future comparison without private calibration would require accounting for eight fits and two noisy evaluation releases per slot. Keeping the original single-fit noise multiplier would give a composed rho upper bound of 0.98 under that design. A training multiplier of approximately 30.984 plus the specified count noise meets the hypothetical 0.12 target. All 50 independent arithmetic comparisons and 26 rejection checks passed. No new performance estimate or joint guarantee for the completed studies follows from this calculation.

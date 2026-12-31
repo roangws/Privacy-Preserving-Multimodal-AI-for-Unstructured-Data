@@ -28,6 +28,8 @@ The analytical result concerns **one idealized training run** conditional on fix
 
 [Measured communication](PAYLOAD.md) covers both schedules. At the stricter bound, the median 24-step encrypted adaptive fit used 87.48 MB of serialized payloads for movies and 262.46 MB for sound. Each includes ten client uploads and one reply per update. These counters do not measure network latency.
 
+[Planning a future joint release](RELEASE.md) illustrates how removing the private calibration stage and charging for repeated training and evaluation would change the required noise. This synthetic calculation does not change the limits of the measurements above.
+
 ## Verification
 
 In Python 3.12 run these commands from the repository root.

@@ -97,6 +97,9 @@ def views():
     payloads = execute("rebuild", "payload.py")
     require("140 encrypted fits, 2560 steps, 40 schedule pairs, 7 rejections" in payloads, "payload directions")
     print(payloads)
+    future = execute("rebuild","release_check.py")
+    require("prospective schedule only, 10 roles, 26 rejections" in future,"prospective plan")
+    print(future)
     with (ROOT/"rebuild/projection-check.csv").open(newline="") as stream:
         roles=list(csv.DictReader(stream))
     require(len(roles)==6, "replacement layouts")
@@ -253,6 +256,9 @@ fema-checks/real/large.json
 fema-checks/real/large-summary.csv
 fema-checks/requirements.txt
 fema-checks/rebuild/PROTOCOL.md
+fema-checks/rebuild/RELEASE.md
+fema-checks/rebuild/release_check.py
+fema-checks/rebuild/release-plan.csv
 fema-checks/rebuild/PAYLOAD.md
 fema-checks/rebuild/payload.py
 fema-checks/rebuild/payload.csv
