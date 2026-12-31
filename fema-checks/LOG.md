@@ -55,3 +55,9 @@ After observing the two samples, we specified [seven matched arms, per-genre che
 ## Cross-partition similarity plan · 31 December 2026
 
 [Fixed similarity screen](real/SIMILARITY.md) checks for potential dependence after exact filtering. The primary diagnostic counts reserved evaluation movies with a cosine similarity of at least 0.99 in either modality to any fitting or validation movie. No rescoring or reselection.
+
+## Similarity across splits · 31 December 2026
+
+[Screen following fac146e](real/SCREEN.md). Across 32,747,000 reserved-to-prior pairs, two reserved movies passed 0.99 in either modality. One poster matched a fitting example and one plot matched a validation example. At 0.95 the count was 149. No pair reached 0.95 in both modalities. The other two designs had no cross-block matches at 0.99. This cannot establish shared identity or quantify leakage. No rows or scores changed. [All counts](real/similarity.csv)
+
+The [next aggregate-only sensitivity plan](real/BOUNDS.md) asks which contrast directions are robust to excluding flagged evaluation movies with fixed predictions.

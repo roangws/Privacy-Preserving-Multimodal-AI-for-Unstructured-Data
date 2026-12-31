@@ -4,6 +4,8 @@ Yes, under this local simulation. Encrypted training finished on two disjoint sa
 
 **[Fresh comparison on 2,519 reserved movies](RESERVED.md)** · [All 14 conditions](fresh-summary.csv). Both inputs beat either single-input control in all 20 seeds. Adaptive scored 48.97 micro-F1 versus 53.95 centralized. The loss persisted at a common decision threshold. Reducing noise helped, with no evidence of equivalent privacy.
 
+[Split similarity screen](SCREEN.md) found two reserved movies with a plot or poster cosine similarity of at least 0.99 to a fitting or validation movie. Shared film identity remains unknown.
+
 [Fixed plan](PROTOCOL.md) · [Stress tests](STRESS.md) · [Larger sample](REPLICATION.md) · [Code](study.py)
 
 | Measure | [3,000 movies](small-summary.csv) | [10,000 additional movies](large-summary.csv) |

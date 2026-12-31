@@ -55,6 +55,9 @@ def views():
     fresh = execute("real", "audit_fresh.py")
     require("PASS 280 fits" in fresh, "Reserved sample")
     print(fresh)
+    screen = execute("real", "audit_similarity.py")
+    require("PASS 528 similarity rows" in screen, "Feature similarity screen")
+    print(screen)
     primary = execute("comparison", "primary.py", "--test")
     paired = execute("comparison", "paired.py", "--test")
     require("20 rejections" in primary and "44 rejection checks" in paired, "Comparison checks")
@@ -131,6 +134,12 @@ fema-checks/measurements.jsonl
 fema-checks/real/ATTRIBUTION.md
 fema-checks/real/FRESH.md
 fema-checks/real/SIMILARITY.md
+fema-checks/real/SCREEN.md
+fema-checks/real/BOUNDS.md
+fema-checks/real/similarity.py
+fema-checks/real/audit_similarity.py
+fema-checks/real/similarity.csv
+fema-checks/real/similarity-summary.csv
 fema-checks/real/RESERVED.md
 fema-checks/real/audit_fresh.py
 fema-checks/real/fresh.py

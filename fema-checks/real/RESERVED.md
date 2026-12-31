@@ -2,6 +2,8 @@
 
 This [planned comparison](FRESH.md) used every remaining eligible training movie. The initial 13,000 selected movies supplied 11,000 fitting and 2,000 validation examples. We excluded four repeated plot vectors and 29 repeated posters across all 15,552 candidates. The last 2,519 movies had no exact ID, plot vector or poster vector in common with earlier samples. The reservation applies only to these FEMA experiments. The official test set remains outside this study.
 
+[Split similarity screen](SCREEN.md) found two reserved movies with a plot or poster cosine similarity of at least 0.99 to a fitting or validation movie. Shared film identity remains unknown.
+
 [All 280 fits](fresh.csv) · [14 condition means](fresh-summary.csv) · [Selection counts](fresh.json) · [Implementation](fresh.py)
 
 | Comparison | Mean micro-F1 | Interpretation on this sample |
