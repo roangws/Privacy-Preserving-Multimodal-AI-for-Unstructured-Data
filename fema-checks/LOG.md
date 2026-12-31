@@ -19,3 +19,7 @@ The accounting verifier initially used a version-specific Python option. Explici
 ## 10:35 Pacific · Real-feature study planned
 
 [Fixed protocol](real/PROTOCOL.md). The cached plot features, poster features, labels and identifier arrays matched their prior integrity hashes. This new feasibility study is restricted to a subset of the training partition. Its measurements will be kept separate from the synthetic software tests and any historical claims.
+
+## 10:36 Pacific · Stress controls specified
+
+The [additional protocol](real/STRESS.md) adds missing inputs, unequal client sizes, an independent numerical derivative check and local traffic and timing comparisons. These were specified before loading the evaluation folds. The primary comparison is unchanged.
