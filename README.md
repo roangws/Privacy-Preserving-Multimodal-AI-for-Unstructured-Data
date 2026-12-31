@@ -18,6 +18,7 @@ These are new internal checks on frozen features with simulated clients and repr
 
 | Check | What was verified | Inspect the data |
 |---|---|---|
+| Pooled preprocessing | In 22 synthetic cases, changing validation or evaluation inputs left fitting coordinates unchanged. Replacing one fitting row affected all nine other clients after refitting. | [Observer roles and limits](fema-checks/real/OBSERVERS.md) · [Data](fema-checks/real/projection.csv) |
 | Multi-round integration | 144 synthetic rounds across 24 paired trajectories. No decision differences between encrypted and clear updates. | [Round data](fema-checks/integration/rounds.csv) · [Controls and limits](fema-checks/integration/README.md) |
 | Full FEMA versus centralized | Pairing, test chronology, percentage-point gap and retention. All 20 invalid cases were rejected. | [Test log](fema-checks/data/checks.csv) · [Calculation](fema-checks/comparison/README.md) |
 | Adaptive versus uniform allocation | Pairing, matching of declared conditions and separate fold and initialization variability. All 44 invalid cases were rejected. | [Test code](fema-checks/comparison/paired.py) |

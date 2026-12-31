@@ -61,6 +61,9 @@ def views():
     require("2541 count controls and 15 deletion bounds" in execute("real","bounds.py"),
             "Fixed prediction sensitivity")
     print("PASS fixed prediction sensitivity")
+    projection = execute("real", "audit_projection.py")
+    require("PASS 22 synthetic projections" in projection, "Synthetic preprocessing controls")
+    print(projection)
     primary = execute("comparison", "primary.py", "--test")
     paired = execute("comparison", "paired.py", "--test")
     require("20 rejections" in primary and "44 rejection checks" in paired, "Comparison checks")
@@ -161,6 +164,10 @@ fema-checks/real/contrasts.csv
 fema-checks/real/resampled.csv
 fema-checks/real/PROTOCOL.md
 fema-checks/real/PROJECTION.md
+fema-checks/real/OBSERVERS.md
+fema-checks/real/projection.py
+fema-checks/real/projection.csv
+fema-checks/real/audit_projection.py
 fema-checks/real/REPLICATION.md
 fema-checks/real/STRESS.md
 fema-checks/real/requirements.txt

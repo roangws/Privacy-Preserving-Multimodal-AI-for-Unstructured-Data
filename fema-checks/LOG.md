@@ -69,3 +69,7 @@ The [next aggregate-only sensitivity plan](real/BOUNDS.md) asks which contrast d
 ## Pooled preprocessing plan · 31 December 2026
 
 [Fixed synthetic test](real/PROJECTION.md) separates the effect of changing validation or evaluation features from the effect of replacing one fitting example on the projected inputs of other clients. All 11 split layouts and both input widths are included. No movie data or labels are used.
+
+## Fitting-only and cross-client preprocessing · 31 December 2026
+
+[Results following a268263](real/OBSERVERS.md). In all 22 synthetic cases, validation and evaluation perturbations left fitting coordinates unchanged. Replacing one fitting row and refitting the pooled transform changed the projected geometry sampled from all nine other clients in each case. Freezing that transform eliminated those changes. The observer inventory distinguishes the program holding all inputs from the addition process and the public aggregate outputs. No privacy budget follows. [Measurements](real/projection.csv)
