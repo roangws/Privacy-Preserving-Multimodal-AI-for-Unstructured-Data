@@ -1,0 +1,22 @@
+# Local editorial materials and private inputs
+/PLOS-LaTeX/
+/PONE-*
+.env
+.env.*
+*.npz
+*.npy
+*.hdf5
+*.h5
+*.key
+*.pem
+*.pkl
+*.pt
+*.pth
+*.zip
+*.pdf
+*.html
+.DS_Store
+__pycache__/
+.venv/
+.local-runs/
+.cache/

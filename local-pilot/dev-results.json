@@ -1,0 +1,124 @@
+{
+  "purpose": "New, non-private MM-IMDb hardware and workflow pilot. Not a replication.",
+  "torch": "2.16.0",
+  "system": "macOS-26.5.1-arm64-arm-64bit",
+  "cpu_threads": 6,
+  "data": {
+    "imdb_ids": {
+      "shape": [
+        18160
+      ],
+      "sha256": "6da491636d039f73cfcc8f9e3261206122e0eda99a2710008da0fadc885987ce"
+    },
+    "genres": {
+      "shape": [
+        18160,
+        23
+      ],
+      "sha256": "d85181b29d78af001d309c421e25971e1fad78c59bda2d69c1268e2e25c033d6"
+    },
+    "features": {
+      "shape": [
+        18160,
+        300
+      ],
+      "sha256": "f2e314114c7f37c5ca32b822bba51f62ac44921d7a0661ea7f30eaa278cbe3d7"
+    },
+    "vgg_features": {
+      "shape": [
+        18160,
+        4096
+      ],
+      "sha256": "52954b698d6915a2b3bb0ca51c0cfd8de7aa7ac7cf4602450d727b688270d492"
+    }
+  },
+  "split": "official train and dev, untouched test",
+  "training_movies": 15552,
+  "development_movies": 2608,
+  "model": "two separately L2-normalized feature vectors scaled by 10, concatenated, linear 4396-to-23 classifier with bias",
+  "settings": {
+    "seeds": [
+      41,
+      42,
+      43
+    ],
+    "epochs": 10,
+    "batch": 128,
+    "lr": 0.5,
+    "positive_class_weight": 4,
+    "threshold": 0.5,
+    "federated": "ten random, disjoint, nearly equal clients per seed, all participate each round, one local epoch, sample-weighted FedAvg"
+  },
+  "runs": [
+    {
+      "method": "centralized",
+      "seed": 41,
+      "training_seconds": 1.031,
+      "micro_f1": 0.6067259764022966,
+      "macro_f1": 0.5136401910091579
+    },
+    {
+      "method": "federated",
+      "seed": 41,
+      "training_seconds": 1.07,
+      "micro_f1": 0.558296266343173,
+      "macro_f1": 0.34023432258731956
+    },
+    {
+      "method": "centralized",
+      "seed": 42,
+      "training_seconds": 0.987,
+      "micro_f1": 0.609371021135727,
+      "macro_f1": 0.5046595942074728
+    },
+    {
+      "method": "federated",
+      "seed": 42,
+      "training_seconds": 1.073,
+      "micro_f1": 0.5562209810914475,
+      "macro_f1": 0.33504577738179264
+    },
+    {
+      "method": "centralized",
+      "seed": 43,
+      "training_seconds": 0.996,
+      "micro_f1": 0.6034169847925402,
+      "macro_f1": 0.5127927187599196
+    },
+    {
+      "method": "federated",
+      "seed": 43,
+      "training_seconds": 1.086,
+      "micro_f1": 0.5598440021516945,
+      "macro_f1": 0.3369216399420667
+    }
+  ],
+  "centralized": {
+    "micro_f1": {
+      "mean": 0.6065046607768546,
+      "sample_sd": 0.0029831816318397243
+    },
+    "macro_f1": {
+      "mean": 0.5103641679921834,
+      "sample_sd": 0.004958444700933295
+    },
+    "training_seconds": {
+      "mean": 1.0046666666666666,
+      "sample_sd": 0.023245071162148145
+    }
+  },
+  "federated": {
+    "micro_f1": {
+      "mean": 0.5581204165287716,
+      "sample_sd": 0.0018179006487338964
+    },
+    "macro_f1": {
+      "mean": 0.33740057997039297,
+      "sample_sd": 0.0026272205846671814
+    },
+    "training_seconds": {
+      "mean": 1.0763333333333334,
+      "sample_sd": 0.008504900548115412
+    }
+  }
+}

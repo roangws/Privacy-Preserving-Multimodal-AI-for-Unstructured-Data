@@ -1,0 +1,10 @@
+{
+  "folder": "encrypted-runs/5105b11847dc",
+  "started": "2026-12-31T06:38:21.475542+00:00",
+  "done": 5,
+  "planned": 5,
+  "seed": 45,
+  "step": 10,
+  "state": "complete",
+  "heartbeat": "2026-12-31T06:39:00.367996+00:00"
+}

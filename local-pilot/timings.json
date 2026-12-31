@@ -1,0 +1,48 @@
+{
+  "purpose": "Synthetic training throughput only. No original experiments, raw encoding, privacy accounting, encryption, real network, or validation.",
+  "os": "macOS-26.5.1-arm64-arm-64bit",
+  "torch": "2.16.0",
+  "cpu_threads": 6,
+  "seed": 6463,
+  "clients": 10,
+  "examples_per_client": 1536,
+  "rounds": 10,
+  "batch": 128,
+  "params": 137239,
+  "devices": [
+    {
+      "device": "cpu",
+      "seconds": 0.3379,
+      "seconds_per_round": [
+        0.036,
+        0.0336,
+        0.0349,
+        0.0334,
+        0.0332,
+        0.0339,
+        0.0337,
+        0.0335,
+        0.033,
+        0.0328
+      ],
+      "finite_updated_weights": true
+    },
+    {
+      "device": "mps",
+      "seconds": 0.9947,
+      "seconds_per_round": [
+        0.1194,
+        0.1068,
+        0.1009,
+        0.1018,
+        0.1014,
+        0.0983,
+        0.0899,
+        0.0893,
+        0.0976,
+        0.0893
+      ],
+      "finite_updated_weights": true
+    }
+  ]
+}

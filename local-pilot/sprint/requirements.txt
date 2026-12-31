@@ -1,0 +1,4 @@
+tenseal==0.3.18
+dp-accounting==0.7.0
+numpy==2.6.0
+scipy==1.18.1

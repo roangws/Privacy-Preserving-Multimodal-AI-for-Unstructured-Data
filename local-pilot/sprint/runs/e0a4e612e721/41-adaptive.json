@@ -1,0 +1,91 @@
+{
+  "seed": 41,
+  "mode": "adaptive",
+  "seconds": 0.6172599999699742,
+  "shares": [
+    0.5,
+    0.75,
+    0.5621314245806208,
+    0.531976886274456,
+    0.5180577543249856,
+    0.5137414280511391,
+    0.5127932351807971,
+    0.5174802990937801,
+    0.5065241294303382,
+    0.5131265014899629
+  ],
+  "encrypted_checks": [
+    {
+      "max_abs_error": 3.8650991740496465e-08,
+      "seconds": 0.7184159159660339,
+      "client_bytes": 82839790,
+      "aggregate_bytes": 8285273,
+      "plain_client_bytes": 8090480
+    },
+    {
+      "max_abs_error": 3.275842175298749e-08,
+      "seconds": 0.7353334999643266,
+      "client_bytes": 82844122,
+      "aggregate_bytes": 8286453,
+      "plain_client_bytes": 8090480
+    },
+    {
+      "max_abs_error": 3.045565222237201e-08,
+      "seconds": 0.7059077501762658,
+      "client_bytes": 82840122,
+      "aggregate_bytes": 8282767,
+      "plain_client_bytes": 8090480
+    },
+    {
+      "max_abs_error": 2.845535007622857e-08,
+      "seconds": 0.70085508399643,
+      "client_bytes": 82852863,
+      "aggregate_bytes": 8285455,
+      "plain_client_bytes": 8090480
+    },
+    {
+      "max_abs_error": 3.2423777440726553e-08,
+      "seconds": 0.7179517920594662,
+      "client_bytes": 82845304,
+      "aggregate_bytes": 8285788,
+      "plain_client_bytes": 8090480
+    },
+    {
+      "max_abs_error": 3.343720766935121e-08,
+      "seconds": 0.7322504168841988,
+      "client_bytes": 82851829,
+      "aggregate_bytes": 8285835,
+      "plain_client_bytes": 8090480
+    },
+    {
+      "max_abs_error": 3.1175592773990957e-08,
+      "seconds": 0.6917904168367386,
+      "client_bytes": 82848679,
+      "aggregate_bytes": 8285240,
+      "plain_client_bytes": 8090480
+    },
+    {
+      "max_abs_error": 3.076717192129763e-08,
+      "seconds": 0.6939779578242451,
+      "client_bytes": 82852311,
+      "aggregate_bytes": 8284826,
+      "plain_client_bytes": 8090480
+    },
+    {
+      "max_abs_error": 3.042022900245911e-08,
+      "seconds": 0.6884448749478906,
+      "client_bytes": 82839041,
+      "aggregate_bytes": 8289169,
+      "plain_client_bytes": 8090480
+    },
+    {
+      "max_abs_error": 3.1606010253426575e-08,
+      "seconds": 0.6943977500777692,
+      "client_bytes": 82848812,
+      "aggregate_bytes": 8285819,
+      "plain_client_bytes": 8090480
+    }
+  ],
+  "micro": 0.42465345058876136,
+  "macro": 0.08674398876421947
+}

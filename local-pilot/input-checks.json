@@ -1,0 +1,29 @@
+{
+  "imdb_ids": {
+    "shape": [
+      18160
+    ],
+    "sha256": "6da491636d039f73cfcc8f9e3261206122e0eda99a2710008da0fadc885987ce"
+  },
+  "genres": {
+    "shape": [
+      18160,
+      23
+    ],
+    "sha256": "d85181b29d78af001d309c421e25971e1fad78c59bda2d69c1268e2e25c033d6"
+  },
+  "features": {
+    "shape": [
+      18160,
+      300
+    ],
+    "sha256": "f2e314114c7f37c5ca32b822bba51f62ac44921d7a0661ea7f30eaa278cbe3d7"
+  },
+  "vgg_features": {
+    "shape": [
+      18160,
+      4096
+    ],
+    "sha256": "52954b698d6915a2b3bb0ca51c0cfd8de7aa7ac7cf4602450d727b688270d492"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "started": "2026-12-31T06:37:13.594482+00:00",
+  "state": "complete",
+  "done": 35,
+  "planned": 35,
+  "run": "e0a4e612e721",
+  "seed": 45,
+  "condition": "adaptive",
+  "round": 10,
+  "report": "runs/e0a4e612e721/report.json",
+  "heartbeat": "2026-12-31T06:37:37.607821+00:00"
+}

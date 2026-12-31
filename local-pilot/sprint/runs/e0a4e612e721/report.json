@@ -1,0 +1,517 @@
+{
+  "version": "e0a4e612e721e8bf9344eb754ff57ff21ab56ca898440293db82d7aff3e59e4f",
+  "accounting": {
+    "epsilon": 2.296089177372897,
+    "delta": 1e-05,
+    "noise_multiplier": 12.0,
+    "adjacency": "replace one movie",
+    "rounds": 10
+  },
+  "hardware": "macOS-26.5.1-arm64-arm-64bit",
+  "environment": {
+    "numpy": "2.6.0",
+    "scipy": "1.18.1",
+    "tenseal": "0.3.18",
+    "dp-accounting": "0.7.0"
+  },
+  "seconds": 24.012578290887177,
+  "completed": "2026-12-31T06:37:37.607253+00:00",
+  "runs": [
+    {
+      "seed": 41,
+      "mode": "plot",
+      "seconds": 0.30327791767194867,
+      "shares": [],
+      "encrypted_checks": [],
+      "micro": 0.4420876360591683,
+      "macro": 0.1035266192759965
+    },
+    {
+      "seed": 41,
+      "mode": "poster",
+      "seconds": 0.31656658416613936,
+      "shares": [],
+      "encrypted_checks": [],
+      "micro": 0.42785648833439066,
+      "macro": 0.09477208352596683
+    },
+    {
+      "seed": 41,
+      "mode": "central",
+      "seconds": 0.30148233310319483,
+      "shares": [],
+      "encrypted_checks": [],
+      "micro": 0.47473522515967337,
+      "macro": 0.1330440970036485
+    },
+    {
+      "seed": 41,
+      "mode": "federated",
+      "seconds": 0.37234495487064123,
+      "shares": [],
+      "encrypted_checks": [],
+      "micro": 0.47473522515967337,
+      "macro": 0.1330440970036485
+    },
+    {
+      "seed": 41,
+      "mode": "clipped",
+      "seconds": 0.6527227079495788,
+      "shares": [],
+      "encrypted_checks": [],
+      "micro": 0.42541845652495924,
+      "macro": 0.08785286762611358
+    },
+    {
+      "seed": 41,
+      "mode": "uniform",
+      "seconds": 0.6183992505539209,
+      "shares": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "encrypted_checks": [],
+      "micro": 0.4266191325014854,
+      "macro": 0.08857705872757606
+    },
+    {
+      "seed": 41,
+      "mode": "adaptive",
+      "seconds": 0.6172599999699742,
+      "shares": [
+        0.5,
+        0.75,
+        0.5621314245806208,
+        0.531976886274456,
+        0.5180577543249856,
+        0.5137414280511391,
+        0.5127932351807971,
+        0.5174802990937801,
+        0.5065241294303382,
+        0.5131265014899629
+      ],
+      "encrypted_checks": [
+        {
+          "max_abs_error": 3.8650991740496465e-08,
+          "seconds": 0.7184159159660339,
+          "client_bytes": 82839790,
+          "aggregate_bytes": 8285273,
+          "plain_client_bytes": 8090480
+        },
+        {
+          "max_abs_error": 3.275842175298749e-08,
+          "seconds": 0.7353334999643266,
+          "client_bytes": 82844122,
+          "aggregate_bytes": 8286453,
+          "plain_client_bytes": 8090480
+        },
+        {
+          "max_abs_error": 3.045565222237201e-08,
+          "seconds": 0.7059077501762658,
+          "client_bytes": 82840122,
+          "aggregate_bytes": 8282767,
+          "plain_client_bytes": 8090480
+        },
+        {
+          "max_abs_error": 2.845535007622857e-08,
+          "seconds": 0.70085508399643,
+          "client_bytes": 82852863,
+          "aggregate_bytes": 8285455,
+          "plain_client_bytes": 8090480
+        },
+        {
+          "max_abs_error": 3.2423777440726553e-08,
+          "seconds": 0.7179517920594662,
+          "client_bytes": 82845304,
+          "aggregate_bytes": 8285788,
+          "plain_client_bytes": 8090480
+        },
+        {
+          "max_abs_error": 3.343720766935121e-08,
+          "seconds": 0.7322504168841988,
+          "client_bytes": 82851829,
+          "aggregate_bytes": 8285835,
+          "plain_client_bytes": 8090480
+        },
+        {
+          "max_abs_error": 3.1175592773990957e-08,
+          "seconds": 0.6917904168367386,
+          "client_bytes": 82848679,
+          "aggregate_bytes": 8285240,
+          "plain_client_bytes": 8090480
+        },
+        {
+          "max_abs_error": 3.076717192129763e-08,
+          "seconds": 0.6939779578242451,
+          "client_bytes": 82852311,
+          "aggregate_bytes": 8284826,
+          "plain_client_bytes": 8090480
+        },
+        {
+          "max_abs_error": 3.042022900245911e-08,
+          "seconds": 0.6884448749478906,
+          "client_bytes": 82839041,
+          "aggregate_bytes": 8289169,
+          "plain_client_bytes": 8090480
+        },
+        {
+          "max_abs_error": 3.1606010253426575e-08,
+          "seconds": 0.6943977500777692,
+          "client_bytes": 82848812,
+          "aggregate_bytes": 8285819,
+          "plain_client_bytes": 8090480
+        }
+      ],
+      "micro": 0.42465345058876136,
+      "macro": 0.08674398876421947
+    },
+    {
+      "seed": 42,
+      "mode": "plot",
+      "seconds": 0.2871107498649508,
+      "shares": [],
+      "encrypted_checks": [],
+      "micro": 0.4426767148140395,
+      "macro": 0.10444167353248003
+    },
+    {
+      "seed": 42,
+      "mode": "poster",
+      "seconds": 0.2837664163671434,
+      "shares": [],
+      "encrypted_checks": [],
+      "micro": 0.42826974517809374,
+      "macro": 0.09295365009596458
+    },
+    {
+      "seed": 42,
+      "mode": "central",
+      "seconds": 0.2824485001619905,
+      "shares": [],
+      "encrypted_checks": [],
+      "micro": 0.47561369509043927,
+      "macro": 0.13218048200527058
+    },
+    {
+      "seed": 42,
+      "mode": "federated",
+      "seconds": 0.2960581248626113,
+      "shares": [],
+      "encrypted_checks": [],
+      "micro": 0.47561369509043927,
+      "macro": 0.13218048200527058
+    },
+    {
+      "seed": 42,
+      "mode": "clipped",
+      "seconds": 0.5518036663997918,
+      "shares": [],
+      "encrypted_checks": [],
+      "micro": 0.42491542873952054,
+      "macro": 0.08765157589854802
+    },
+    {
+      "seed": 42,
+      "mode": "uniform",
+      "seconds": 0.590354582760483,
+      "shares": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "encrypted_checks": [],
+      "micro": 0.4256980770647609,
+      "macro": 0.08782247086684004
+    },
+    {
+      "seed": 42,
+      "mode": "adaptive",
+      "seconds": 0.6015900424681604,
+      "shares": [
+        0.5,
+        0.75,
+        0.5665111781240095,
+        0.5310302487974073,
+        0.5139535067826734,
+        0.5180803098634864,
+        0.5117451060586908,
+        0.5137375671530034,
+        0.5077535091362267,
+        0.5102948251504208
+      ],
+      "encrypted_checks": [],
+      "micro": 0.4245735804474636,
+      "macro": 0.08702079622540676
+    },
+    {
+      "seed": 43,
+      "mode": "plot",
+      "seconds": 0.28737854515202343,
+      "shares": [],
+      "encrypted_checks": [],
+      "micro": 0.4413610375122019,
+      "macro": 0.10356672849070689
+    },
+    {
+      "seed": 43,
+      "mode": "poster",
+      "seconds": 0.2850804175250232,
+      "shares": [],
+      "encrypted_checks": [],
+      "micro": 0.42735523816224585,
+      "macro": 0.09339462265857633
+    },
+    {
+      "seed": 43,
+      "mode": "central",
+      "seconds": 0.30829995684325695,
+      "shares": [],
+      "encrypted_checks": [],
+      "micro": 0.47671457905544146,
+      "macro": 0.134303525213199
+    },
+    {
+      "seed": 43,
+      "mode": "federated",
+      "seconds": 0.3032872909680009,
+      "shares": [],
+      "encrypted_checks": [],
+      "micro": 0.47671457905544146,
+      "macro": 0.134303525213199
+    },
+    {
+      "seed": 43,
+      "mode": "clipped",
+      "seconds": 0.6237258338369429,
+      "shares": [],
+      "encrypted_checks": [],
+      "micro": 0.42533736450114296,
+      "macro": 0.08781071610485292
+    },
+    {
+      "seed": 43,
+      "mode": "uniform",
+      "seconds": 0.668250794056803,
+      "shares": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "encrypted_checks": [],
+      "micro": 0.42469790745652813,
+      "macro": 0.08737536080852834
+    },
+    {
+      "seed": 43,
+      "mode": "adaptive",
+      "seconds": 0.61561333341524,
+      "shares": [
+        0.5,
+        0.75,
+        0.5620173411636432,
+        0.5339614640216821,
+        0.5164968337565244,
+        0.5149889811970582,
+        0.5112880290423637,
+        0.5156401407364314,
+        0.5047603793476662,
+        0.5156696152754704
+      ],
+      "encrypted_checks": [],
+      "micro": 0.4264487369985141,
+      "macro": 0.0881264082840324
+    },
+    {
+      "seed": 44,
+      "mode": "plot",
+      "seconds": 0.2942704593297094,
+      "shares": [],
+      "encrypted_checks": [],
+      "micro": 0.44185722253206916,
+      "macro": 0.10360143034073542
+    },
+    {
+      "seed": 44,
+      "mode": "poster",
+      "seconds": 0.29206149792298675,
+      "shares": [],
+      "encrypted_checks": [],
+      "micro": 0.4291225362979589,
+      "macro": 0.09442616424921323
+    },
+    {
+      "seed": 44,
+      "mode": "central",
+      "seconds": 0.298520541517064,
+      "shares": [],
+      "encrypted_checks": [],
+      "micro": 0.4773261945323274,
+      "macro": 0.13367563063415908
+    },
+    {
+      "seed": 44,
+      "mode": "federated",
+      "seconds": 0.33436333388090134,
+      "shares": [],
+      "encrypted_checks": [],
+      "micro": 0.4773261945323274,
+      "macro": 0.13367563063415908
+    },
+    {
+      "seed": 44,
+      "mode": "clipped",
+      "seconds": 0.5944943327922374,
+      "shares": [],
+      "encrypted_checks": [],
+      "micro": 0.42439456585942115,
+      "macro": 0.08681127975491075
+    },
+    {
+      "seed": 44,
+      "mode": "uniform",
+      "seconds": 0.6315039987675846,
+      "shares": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "encrypted_checks": [],
+      "micro": 0.42291590157914066,
+      "macro": 0.08623379978898686
+    },
+    {
+      "seed": 44,
+      "mode": "adaptive",
+      "seconds": 0.6324874998535961,
+      "shares": [
+        0.5,
+        0.75,
+        0.5597960134774455,
+        0.5346135253983504,
+        0.5183607594932729,
+        0.5160679897098077,
+        0.5135194436078121,
+        0.5137113299400743,
+        0.5080187251571592,
+        0.5089483314885789
+      ],
+      "encrypted_checks": [],
+      "micro": 0.42482940788025536,
+      "macro": 0.08770298619308568
+    },
+    {
+      "seed": 45,
+      "mode": "plot",
+      "seconds": 0.3330937896389514,
+      "shares": [],
+      "encrypted_checks": [],
+      "micro": 0.443250784792466,
+      "macro": 0.10365575699473405
+    },
+    {
+      "seed": 45,
+      "mode": "poster",
+      "seconds": 0.3243738319724798,
+      "shares": [],
+      "encrypted_checks": [],
+      "micro": 0.42949802594472647,
+      "macro": 0.09469309569958462
+    },
+    {
+      "seed": 45,
+      "mode": "central",
+      "seconds": 0.3195258751511574,
+      "shares": [],
+      "encrypted_checks": [],
+      "micro": 0.476205891874393,
+      "macro": 0.1338079086113664
+    },
+    {
+      "seed": 45,
+      "mode": "federated",
+      "seconds": 0.3253362893592566,
+      "shares": [],
+      "encrypted_checks": [],
+      "micro": 0.476205891874393,
+      "macro": 0.1338079086113664
+    },
+    {
+      "seed": 45,
+      "mode": "clipped",
+      "seconds": 0.603951457189396,
+      "shares": [],
+      "encrypted_checks": [],
+      "micro": 0.4263021795345401,
+      "macro": 0.0877962067643778
+    },
+    {
+      "seed": 45,
+      "mode": "uniform",
+      "seconds": 0.6809609988704324,
+      "shares": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "encrypted_checks": [],
+      "micro": 0.42686062743369335,
+      "macro": 0.08897088647681489
+    },
+    {
+      "seed": 45,
+      "mode": "adaptive",
+      "seconds": 0.6511035417206585,
+      "shares": [
+        0.5,
+        0.75,
+        0.5615799563715079,
+        0.5325512418793615,
+        0.5200576243909811,
+        0.5147226063238106,
+        0.5165254236135737,
+        0.5087506353058276,
+        0.5104051957465747,
+        0.5129328460843527
+      ],
+      "encrypted_checks": [],
+      "micro": 0.42520734597156395,
+      "macro": 0.08724285693048354
+    }
+  ]
+}

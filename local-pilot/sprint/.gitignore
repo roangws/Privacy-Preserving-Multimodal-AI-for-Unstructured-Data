@@ -1,0 +1,8 @@
+.lock
+.supervisor.lock
+*.partial
+*.log
+log.txt
+__pycache__/
+
+.local-runs/
