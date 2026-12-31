@@ -130,6 +130,7 @@ fema-checks/integration/verify_integration.py
 fema-checks/measurements.jsonl
 fema-checks/real/ATTRIBUTION.md
 fema-checks/real/FRESH.md
+fema-checks/real/SIMILARITY.md
 fema-checks/real/RESERVED.md
 fema-checks/real/audit_fresh.py
 fema-checks/real/fresh.py
