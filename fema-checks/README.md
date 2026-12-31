@@ -1,0 +1,29 @@
+# FEMA component checks
+
+This folder contains a new, synthetic investigation of the cost of adding encrypted updates. It is independent of the earlier movie classification pilot. No original FEMA training records, private datasets, keys, model weights or manuscript files are included.
+
+- [Plan fixed before measurement](PROTOCOL.md)
+- [Aggregate results and limits](RESULTS.md)
+- [Measurements in execution order](measurements.jsonl)
+
+## Verify without installing packages
+
+From this directory, use Python 3.12 to run the following offline checks.
+
+~~~sh
+python3 verify.py
+python3 -m unittest -v test_verify.py
+~~~
+
+The first command verifies trial coverage, recorded errors, payload dimensions, provenance hashes and the report. It does not reconstruct discarded arrays or authenticate the source of the inputs.
+
+## Repeat the software test
+
+Use a separate Python 3.12 environment with the packages in requirements.txt installed. The benchmark starts a local worker. It generates fresh temporary keys and uses synthetic vectors. It refuses to overwrite the output file.
+
+~~~sh
+python3 aggregate.py new-results.jsonl
+python3 verify.py new-results.jsonl
+~~~
+
+The first line of each output is environment metadata. Each subsequent line records a seed, vector length, number of blocks, byte counts, timing in nanoseconds and numerical differences. Fixed seeds apply only to the synthetic inputs. Random encryption, machine load and serialization mean individual runs can vary. The original Mac supervisor separately restricted the run by power, thermal status, disk, memory and wall time. The standalone benchmark has an internal elapsed time check.
