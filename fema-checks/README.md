@@ -1,12 +1,18 @@
 # FEMA component checks
 
-This folder contains a new, synthetic investigation of the cost of adding encrypted updates. It is independent of the earlier movie classification pilot. No original FEMA training records, private datasets, keys, model weights or manuscript files are included.
+These synthetic checks examine individual components independently of the earlier movie classification pilot. No original FEMA training records, private datasets, keys, model weights or manuscript files are included.
+
+## Gaussian release accounting
+
+[Protocol, results and verification](accounting/README.md) cover a public release schedule, omitted queries and invalid traces.
+
+## Encrypted addition
 
 - [Plan fixed before measurement](PROTOCOL.md)
 - [Aggregate results and limits](RESULTS.md)
 - [Measurements in execution order](measurements.jsonl)
 
-## Verify without installing packages
+### Verify without installing packages
 
 From this directory, use Python 3.12 to run the following offline checks.
 
@@ -17,7 +23,7 @@ python3 -m unittest -v test_verify.py
 
 The first command verifies trial coverage, recorded errors, payload dimensions, provenance hashes and the report. It does not reconstruct discarded arrays or authenticate the source of the inputs.
 
-## Repeat the software test
+### Repeat the software test
 
 Use a separate Python 3.12 environment with the packages in requirements.txt installed. The benchmark starts a local worker. It generates fresh temporary keys and uses synthetic vectors. It refuses to overwrite the output file.
 
