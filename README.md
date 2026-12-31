@@ -24,6 +24,8 @@ The original three-task training records, per-run privacy accounts and underlyin
 
 On 7,049 training sources in 223 classes, encrypted adaptive top-1 accuracy reached 50.95% versus 52.67% centralized, 25.77% audio alone and 35.52% video alone. This uses a selected training shard and a single-label metric. Do not pool it with movie micro-F1. Neither experiment establishes a privacy guarantee.
 
+[Accuracy by class frequency](fema-checks/sound/CLASS-CHECK.md) shows a reversal within this sample. Relative to centralized training, encrypted adaptive accuracy was 13.89 points lower for classes with 10–19 videos and 2.90 points higher for classes with at least 40. Uniform allocation showed a similar pattern. This exploratory comparison reuses the same predictions.
+
 ## Movie genres from plots and posters
 
 [Independent check of 725 fit records](fema-checks/real/RECONCILIATION.md) · [Scores, step counts, timing and traffic](fema-checks/real/reconciliation.csv). The estimated 10,920 encrypted steps comprise 9,120 reported in fit counters and 1,800 inferred from the replay schedule.

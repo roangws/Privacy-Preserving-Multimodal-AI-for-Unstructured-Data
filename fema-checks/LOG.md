@@ -121,3 +121,7 @@ A [separate artificial-session plan](sound/README.md#iemocap-engineering-check-p
 ## Artificial emotion-task input checks · 31 December 2026
 
 [Checks following 0e1c21c](sound/README.md#artificial-session-results). Five artificial session rotations kept invented speakers apart. Twelve malformed inputs and a separate nonfinite fixture were rejected. Nine training paths completed on one artificial split. No licensed IEMOCAP inputs or emotion performance estimates were used.
+
+## Sound class frequency and sensitivity · 31 December 2026
+
+[Post hoc analysis](sound/CLASS-CHECK.md) · [Full contrasts](sound/class-check.csv). Using the 135 existing fits, encrypted adaptive accuracy trailed centralized by 13.89 points in 67 classes with 10–19 sources each and led by 2.90 in 48 classes with at least 40. The directions held in every paired fit in these two groups. Uniform showed a similar pattern. Omitting one class at a time did not reverse any overall contrast on either metric. All 36 subgroup scores matched an independent SQL calculation. This analysis does not establish causation, performance on excluded classes or new independent evidence.

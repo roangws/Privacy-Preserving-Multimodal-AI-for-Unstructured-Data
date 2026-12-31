@@ -20,6 +20,8 @@ The top-1 gap to centralized training was negative in all five fold means and in
 
 Clear and encrypted adaptive predictions agreed on all 21,147 source-by-initialization decisions. This is a numerical agreement check on 7,049 sources. Five encrypted conditions, 15 fits each and 24 steps per fit produced 1,800 encrypted updates. Each client contributed 10,495 gradient coordinates packed in three blocks. Median combined uploads and single replies per update for encrypted adaptive fits were 9.94 and 0.99 MB, using medians of within-fit means. These are local payloads. The program sees the individual gradients, simulates the clients and holds the decryption key. The study establishes no privacy guarantee.
 
+[Accuracy by class frequency](CLASS-CHECK.md) shows a reversal within this sample. Relative to centralized training, encrypted adaptive accuracy was 13.89 points lower for classes with 10–19 videos and 2.90 points higher for classes with at least 40. Uniform allocation showed a similar pattern. This exploratory comparison reuses the same predictions.
+
 ## Inputs and exclusions
 
 The [feature provider](https://huggingface.co/datasets/harpreetsahota/VGGSound/tree/03f24eccd8b29562f77dc9f23e1d23ea899d8574) identifies EmbeddingGemma 2 as the upstream encoder. The provider reports sampling one frame per second up to 32 frames and using up to 30 seconds of audio. We used separate 768-dimensional vectors and excluded the joint embedding. The extraction and upstream training corpus were not independently verified. The first shard is a convenience sample. Performance on the complete dataset, novel upstream sources and the official evaluation split is unknown.
