@@ -1,0 +1,14 @@
+{
+  "accepted": 15519,
+  "no_exact_overlap": true,
+  "preceding_rows": 0,
+  "scanned": 15552,
+  "skipped": {
+    "id_repeat": 0,
+    "invalid": 0,
+    "plot_repeat": 4,
+    "poster_repeat": 29
+  },
+  "study": "fresh",
+  "truncated": 0
+}

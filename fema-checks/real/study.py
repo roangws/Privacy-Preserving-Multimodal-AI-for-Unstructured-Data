@@ -39,7 +39,7 @@ def sample(study):
     selected = []
     seen = [set() for _ in names]
     exclusions = dict(invalid=0, id_repeat=0, plot_repeat=0, poster_repeat=0)
-    target = 3000 if study == "small" else 13000
+    target = {"small": 3000, "large": 13000, "fresh": 15552}[study]
     first = None
     for i in np.random.default_rng(481628).permutation(15552):
         if any(not np.isfinite(arrays[n][i]).all() or not arrays[n][i].any() for n in names[1:]):
@@ -58,8 +58,11 @@ def sample(study):
         if len(selected) == target:
             break
     require(first is not None, "insufficient rows")
-    offset = 0 if study == "small" else 3000
+    offset = 3000 if study == "large" else 0
     usable = ((len(selected) - offset) // 100) * 100
+    if study == "fresh":
+        usable = len(selected)
+        require(usable >= 15000, "too few new movies")
     ids = selected[offset:offset + usable]
     require(len(ids) >= 100 and len(set(ids)) == len(ids), "invalid sample")
     for j, n in enumerate(names):
@@ -175,7 +178,8 @@ def encrypt(messages, ctx, key, conn):
     return update, sum(map(len, packets)), len(blob)
 
 
-def fit(base, arm, train, seed, fold, server, deadline, diagnostics=None):
+def fit(base, arm, train, seed, fold, server, deadline, diagnostics=None,
+        bound=0.25, scale=0.002):
     model = copy.deepcopy(base)
     batches, weights = clients(train, arm)
     rng = torch.Generator().manual_seed(700000 + 100 * fold + seed)
@@ -183,7 +187,7 @@ def fit(base, arm, train, seed, fold, server, deadline, diagnostics=None):
     encrypted = arm not in ("centralized", "adaptive_clear", "split", "clipped")
     upload = reply = 0
     worst = 0.0
-    share = 0.6 if arm == "fixed" else 0.5
+    share = {"fixed": 0.6, "reverse": 0.4}.get(arm, 0.5)
     pooled_error = wrong_weight = 0.0
     if arm == "uneven_weighted":
         central = gradient(model, train)
@@ -207,14 +211,14 @@ def fit(base, arm, train, seed, fold, server, deadline, diagnostics=None):
             parts = zip(grads.split(SIZES, 1), noise.split(SIZES, 1), (share, 1-share, 0.5))
             for j, (g, z, w) in enumerate(parts):
                 if diagnostics is not None:
-                    diagnostics["over"][j] += int((g.norm(dim=1) > 0.25).sum())
-                bounded = g * (0.25 / g.norm(dim=1, keepdim=True).clamp_min(0.25))
+                    diagnostics["over"][j] += int((g.norm(dim=1) > bound).sum())
+                bounded = g * (bound / g.norm(dim=1, keepdim=True).clamp_min(bound))
                 if arm == "split":
                     blocks.append(g)
                 elif arm == "clipped":
                     blocks.append(bounded)
                 else:
-                    blocks.append(bounded + 0.002 * math.sqrt(0.5 / w) * z)
+                    blocks.append(bounded + scale * math.sqrt(0.5 / w) * z)
             messages = torch.cat(blocks, dim=1) * weights[:, None]
             require(torch.isfinite(messages).all().item(), "nonfinite gradient")
             update = messages.sum(0)
@@ -224,7 +228,7 @@ def fit(base, arm, train, seed, fold, server, deadline, diagnostics=None):
                 reply += down
                 worst = max(worst, (decoded - update).abs().max().item())
                 update = decoded
-            if arm not in ("uniform", "fixed", "split", "clipped"):
+            if arm not in ("uniform", "fixed", "reverse", "split", "clipped"):
                 a, b, _ = (v.norm().item() for v in update.split(SIZES))
                 share = 0.5 + 0.15 * (a - b) / (a + b + 1e-12)
         optimizer.zero_grad(set_to_none=True)
@@ -324,10 +328,10 @@ def fold_run(study, data, info, fold, server, output, deadline):
           "tolerance flags", sum(row["sum_error"] >= 1e-5 for row in rows), flush=True)
 
 
-def main(runner=fold_run):
+def main(runner=fold_run, choices=SEEDS):
     deadline = time.monotonic()+235
     p = argparse.ArgumentParser()
-    p.add_argument("study", choices=SEEDS)
+    p.add_argument("study", choices=choices)
     p.add_argument("destination", type=Path)
     p.add_argument("folds", type=int, nargs="+", choices=range(1, 6))
     args = p.parse_args()

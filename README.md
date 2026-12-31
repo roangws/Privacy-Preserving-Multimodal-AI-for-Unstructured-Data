@@ -6,6 +6,8 @@
 
 ## What can be checked today
 
+**[Fresh comparison on 2,519 reserved movies](fema-checks/real/RESERVED.md)** · [All 14 conditions](fema-checks/real/fresh-summary.csv). Both inputs beat either single-input control in all 20 seeds. Adaptive scored 48.97 micro-F1 versus 53.95 centralized. The loss persisted at a common decision threshold. Reducing noise helped, with no evidence of equivalent privacy.
+
 **Real-data check.** On 10,000 MM-IMDb training movies, compact encrypted adaptive FEMA scored 49.33 micro-F1 versus 54.15 centralized, 49.33 uniform and 49.52 fixed allocation. Adaptive training retained 91.09% of centralized micro-F1 and trailed fixed allocation in all five folds. One label decision changed in 1,150,000 comparisons with matched clear aggregation.
 
 [Read both samples and limitations](fema-checks/real/README.md) · [3,000-movie data](fema-checks/real/small-summary.csv) · [10,000-movie data](fema-checks/real/large-summary.csv)

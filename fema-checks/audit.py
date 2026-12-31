@@ -52,6 +52,9 @@ def views():
     replay = execute("real", "audit_replay.py")
     require("PASS 175 fits" in replay, "Replay audit")
     print(replay)
+    fresh = execute("real", "audit_fresh.py")
+    require("PASS 280 fits" in fresh, "Reserved sample")
+    print(fresh)
     primary = execute("comparison", "primary.py", "--test")
     paired = execute("comparison", "paired.py", "--test")
     require("20 rejections" in primary and "44 rejection checks" in paired, "Comparison checks")
@@ -127,6 +130,12 @@ fema-checks/integration/verify_integration.py
 fema-checks/measurements.jsonl
 fema-checks/real/ATTRIBUTION.md
 fema-checks/real/FRESH.md
+fema-checks/real/RESERVED.md
+fema-checks/real/audit_fresh.py
+fema-checks/real/fresh.py
+fema-checks/real/fresh.json
+fema-checks/real/fresh.csv
+fema-checks/real/fresh-summary.csv
 fema-checks/real/REPLAY.md
 fema-checks/real/audit_replay.py
 fema-checks/real/attribution.py

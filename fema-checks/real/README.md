@@ -2,6 +2,8 @@
 
 Yes, under this local simulation. Encrypted training finished on two disjoint samples. The adaptive policy lost predictive utility against centralized training on every fold of both samples. We found no consistent advantage over uniform noise. This comparison uses a newly implemented compact model and internal training-partition splits. Historical results and differential privacy remain unverified.
 
+**[Fresh comparison on 2,519 reserved movies](RESERVED.md)** · [All 14 conditions](fresh-summary.csv). Both inputs beat either single-input control in all 20 seeds. Adaptive scored 48.97 micro-F1 versus 53.95 centralized. The loss persisted at a common decision threshold. Reducing noise helped, with no evidence of equivalent privacy.
+
 [Fixed plan](PROTOCOL.md) · [Stress tests](STRESS.md) · [Larger sample](REPLICATION.md) · [Code](study.py)
 
 | Measure | [3,000 movies](small-summary.csv) | [10,000 additional movies](large-summary.csv) |

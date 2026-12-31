@@ -47,3 +47,7 @@ After observing the two samples, we specified [seven matched arms, per-genre che
 ## Fresh-movie protocol · 31 December 2026
 
 [Fixed follow-up](real/FRESH.md) reserves all remaining eligible training movies for one evaluation. Fourteen conditions and 20 new seeds address threshold shifts, clipping, noise, allocation direction and single-input training. No official test access.
+
+## Reserved movies · 31 December 2026
+
+[Results following 4782d07](real/RESERVED.md). All five workers finished, with 280 fits and 4,320 encrypted rounds. On 2,519 additional evaluation movies the adaptive deficit was 4.977 micro-F1 points, increasing to 5.801 with the centralized threshold. Both inputs beat either single-input model across all 20 seeds. Uniform edged out adaptive by 0.006 points. Fixed 60/40 beat adaptive in 19 pairs. Halving noise gained 2.748 points, without equal privacy evidence. Tight clipping activated on every block and lowered the noisy score to 33.374. One adaptive decision changed with encryption. [All comparisons](real/fresh-summary.csv)
