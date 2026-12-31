@@ -126,6 +126,7 @@ fema-checks/integration/test_verify.py
 fema-checks/integration/verify_integration.py
 fema-checks/measurements.jsonl
 fema-checks/real/ATTRIBUTION.md
+fema-checks/real/FRESH.md
 fema-checks/real/REPLAY.md
 fema-checks/real/audit_replay.py
 fema-checks/real/attribution.py
