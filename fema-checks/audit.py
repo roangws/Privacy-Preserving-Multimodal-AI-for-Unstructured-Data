@@ -94,6 +94,20 @@ def views():
     ranks = execute("rebuild", "rank_pairs.py")
     require("38 rank and utility contrasts, 10 rejections" in ranks, "pairwise ranking")
     print(ranks)
+    with (ROOT/"rebuild/projection-check.csv").open(newline="") as stream:
+        roles=list(csv.DictReader(stream))
+    require(len(roles)==6, "replacement layouts")
+    for i,row in enumerate(roles):
+        sizes=(int(row["fitting"]),int(row["calibration"]),int(row["evaluation"]))
+        expected=(11000,2000,2519) if not i else (4229+int(i>=4),1410-int(i==4),1410-int(i==5))
+        require((row["task"],int(row["layout"]),sizes)==("sound" if i else "movie",i or 1,expected),
+                "replacement split")
+        require([int(row[k]) for k in ("substitutions","unrelated_clients","calibration_affected",
+                                       "evaluation_affected")]==[10,0,10,0], "replacement results")
+        require(0<float(row["largest_client_change"])<=float(row["limit"])==.5 and
+                abs(float(row["largest_client_change"])-float(row["largest_pooled_change"]))<1e-9,
+                "gradient sum bound")
+    print("PASS recorded synthetic replacement controls across 6 layouts")
     fixture = execute("sound", "iemocap_fixture.py")
     require("5 rotations, 12 rejections" in fixture, "Synthetic session checks")
     with (ROOT / 'sound/iemocap-checks.csv').open() as stream:
@@ -236,6 +250,9 @@ fema-checks/real/large.json
 fema-checks/real/large-summary.csv
 fema-checks/requirements.txt
 fema-checks/rebuild/PROTOCOL.md
+fema-checks/rebuild/PROJECTION.md
+fema-checks/rebuild/projection_check.py
+fema-checks/rebuild/projection-check.csv
 fema-checks/rebuild/RANKS.md
 fema-checks/rebuild/rank_pairs.py
 fema-checks/rebuild/rank-pairs.csv

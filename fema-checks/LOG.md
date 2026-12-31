@@ -137,3 +137,7 @@ A [separate artificial-session plan](sound/README.md#iemocap-engineering-check-p
 ## Paired membership ranking audit · 31 December 2026
 
 [All 38 contrasts](rebuild/RANKS.md) reuse 280 existing records. At the stricter bound, adaptive training lowered the membership ranking AUC relative to unperturbed centralized training in all five paired units on both tasks. The adaptive versus uniform direction could reverse after a single omission. Calibration-only ranking was 50.228% on movies and 49.972% on sound even before either set entered training. All 1,521 artificial tie and ordering checks passed. This is a post hoc sensitivity check of one observer, without evidence of general resistance to inference.
+
+## Fixed calibration and record replacement · 31 December 2026
+
+[New synthetic test](rebuild/PROJECTION.md). Sixty single-record substitutions left the other nine clients unchanged in the new fixed-calibration procedure. A calibration substitution affected all ten clients in each of six layouts. The largest measured block change for fitting substitutions was 0.41009 against the unchanged analytical bound of 0.5. Each sound source serves as calibration data in one rotation, so the per-fit bound cannot cover all rotations together. These artificial checks exercise code and supply no new task score.

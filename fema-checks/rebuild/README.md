@@ -24,6 +24,8 @@ The analytical result concerns **one idealized training run** conditional on fix
 
 [Paired membership ranking checks](RANKS.md) compare the two allocation rules, show how each fold or seed affected the mean, and include a calibration-only reference for ranking two samples unseen by the initial model.
 
+[Calibration and replacement checks](PROJECTION.md) show why the per-fit assumption matters. One artificial calibration change affected all ten clients in each layout. Across sound rotations, a source can occupy fitting, calibration and evaluation roles.
+
 ## Verification
 
 In Python 3.12 run these commands from the repository root.
