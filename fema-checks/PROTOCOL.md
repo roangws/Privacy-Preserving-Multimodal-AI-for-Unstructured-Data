@@ -1,0 +1,14 @@
+# Encrypted addition and transfer costs
+
+This new software diagnostic addresses B27 (aggregate visibility), B33 (software and scheme) and B42 (timing and payload definitions). It uses synthetic tensors only. The original experimental configuration, keys and model updates are unavailable. A successful check cannot establish which scheme was used previously, the privacy of a service, or the predictive accuracy of any system.
+
+## Question fixed before the run
+
+For ten simulated clients, do exact client counts and variable payload lengths yield a correctly shaped decrypted sum within 0.00001 of the direct float64 sum in every coordinate? Does crossing a packing boundary increase the serialized bytes even when only one extra coordinate is added?
+
+- Measure the scheme names exposed by the locally installed TenSEAL 0.3.18 Python interface. This is an implementation check of that version only.
+- Simulate client submissions to a public-context aggregator. Use CKKS addition with polynomial modulus degree 8192, coefficient modulus bits 60, 40, 40, 60 and scale 2^40. Keep the secret key local to the test harness. Never serialize secret keys. An isolated coordinator process receives only the public context and encrypted messages. The harness decrypts the aggregate. This is a functional boundary check on one computer, without network simulation or a claim of secure deployment.
+- Generate ten independent arrays of standard normal variates for each trial. No real examples or research model weights. Prespecify lengths 4095, 4096, 4097, 8192, 8193 and 32768. Reuse the same pseudorandom array prefixes in each length condition. Use seeds 29100 to 29111. Run one excluded warmup at 4096 and rotate order by trial. Keep all 72 measurements, including failures.
+- Use the same input arrays in the clear and encrypted arms. Record the largest absolute difference, relative L2 error, clear payload, serialized upload, single aggregate reply and local durations. The clear reference measures summation only. The encrypted path includes encoding, encryption, serialization, local interprocess transfer, addition, decryption and decoding. Context generation and coordinator startup are excluded. Timing is specific to this machine. Do not infer a training slowdown, network latency, cryptographic security or a privacy budget from these measurements.
+- Compare 4097 with 4096 and 8193 with 8192 within each seed. Report median ratios and counts of increases. No tuning after results. Preserve failed checks. A failure means that the software path needs investigation.
+- Bound the run to four minutes and two single-threaded contexts on AC power, with at least 4 GiB free. The local supervisor enforces the earlier of the run limit and 11:40 Pacific on 31 December 2026. No client dropout, tuning, dataset downloads, training or official test evaluation.
