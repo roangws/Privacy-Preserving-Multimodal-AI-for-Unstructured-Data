@@ -23,3 +23,7 @@ The accounting verifier initially used a version-specific Python option. Explici
 ## 10:36 Pacific · Stress controls specified
 
 The [additional protocol](real/STRESS.md) adds missing inputs, unequal client sizes, an independent numerical derivative check and local traffic and timing comparisons. These were specified before loading the evaluation folds. The primary comparison is unchanged.
+
+## 10:37 Pacific · Larger replication specified
+
+The [disjoint replication plan](real/REPLICATION.md) fixes up to 10,000 additional training movies, five new initializations and a client distribution stress before any model outcomes were inspected.
