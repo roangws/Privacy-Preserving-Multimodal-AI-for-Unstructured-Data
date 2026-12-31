@@ -149,3 +149,11 @@ A [separate artificial-session plan](sound/README.md#iemocap-engineering-check-p
 ## Prospective release inventory · 31 December 2026
 
 [Design arithmetic only](rebuild/RELEASE.md). A possible future comparison without private calibration would require accounting for eight fits and two noisy evaluation releases per slot. Keeping the original single-fit noise multiplier would give a composed rho upper bound of 0.98 under that design. A training multiplier of approximately 30.984 plus the specified count noise meets the hypothetical 0.12 target. All 50 independent arithmetic comparisons and 26 rejection checks passed. No new performance estimate or joint guarantee for the completed studies follows from this calculation.
+
+## CREMA-D scripted emotion · 31 December 2026
+
+[Code and study design](crema/README.md) · [All scores](crema/out/summary.csv) · [Per-fit records](crema/out/fits.csv)
+
+The local input check retained 7,360 clips from 91 actors, with separate actors for training, calibration and testing in every rotation. Across 105 fits the encrypted adaptive condition trailed uniform allocation by 0.398 macro-F1 points (paired SD 0.898, two wins in five rotations). Accuracy favored adaptive allocation by 0.513 percentage points. Combining modalities raised macro-F1 by 0.889 points over audio alone and 7.628 over video alone. Centralized training led adaptive training in all five rotations.
+
+Both CSV files were rebuilt from the saved counts and local split records and matched byte for byte. The independent accountant checked 5,400 Gaussian block events. The maximum coordinate error in 1,440 encrypted sums was below 4.67 × 10⁻⁸. The conditional bound covers one noisy fit and a single training clip. This study does not reproduce IEMOCAP or provide a joint privacy bound.

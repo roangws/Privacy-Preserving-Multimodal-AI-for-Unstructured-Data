@@ -14,7 +14,7 @@ At a per-fit upper bound of 2.696 for epsilon with delta 0.000001, encrypted ada
 
 ## Evidence for the article
 
-The repository supports separate compact MM-IMDb and VGGSound implementations and their controls. The [training code](fema-checks/real/study.py), [dependencies](fema-checks/real/requirements.txt) and [fixed design](fema-checks/real/PROTOCOL.md) define the new experiment. The tables below can be checked offline from aggregate counts. No redistribution of movies or participant records is implied.
+The repository supports compact implementations for MM-IMDb, VGGSound and CREMA-D and their controls. The [training code](fema-checks/real/study.py), [dependencies](fema-checks/real/requirements.txt) and [fixed design](fema-checks/real/PROTOCOL.md) define the movie study. The tables below can be checked offline from aggregate counts. No redistribution of movies or participant records is implied.
 
 | Question | Code or protocol | Evidence |
 |---|---|---|
@@ -25,6 +25,12 @@ The repository supports separate compact MM-IMDb and VGGSound implementations an
 | How does workload affect local timing? | [Synthetic timing design](fema-checks/real/TIMING.md) | [Four conditions](fema-checks/real/timing-summary.csv) |
 
 The original three-task training records, per-run privacy accounts and underlying participant data are outside this evidence base. The simulator does not establish protection in deployment.
+
+## Scripted emotion from audio and video
+
+[CREMA-D study and reproduction instructions](fema-checks/crema/README.md) · [Summary](fema-checks/crema/out/summary.csv) · [105 fits](fema-checks/crema/out/fits.csv)
+
+Across 7,360 clips from 91 actors, encrypted adaptive training scored 26.67 macro-F1 versus 27.07 for uniform allocation. Adaptive training led in two of five held-out groups. Accuracy favored adaptive training by 0.51 percentage points. This new experiment uses scripted labels and a different dataset from IEMOCAP.
 
 ## Sound events from audio and video
 
@@ -61,7 +67,7 @@ These are new internal checks on frozen features with simulated clients and repr
 
 [What explains the gap?](fema-checks/real/REPLAY.md) A seven-condition replay placed the loss at the noise and threshold-selection step. Clipping never activated. Adaptive F1 was lower than centralized F1 for 22 of 23 genres. The replay reused the 10,000 movies.
 
-## Full evaluation still needed
+## Evidence needed to reproduce the original evaluation
 
 FEMA combines modality-specific encoders, cross-modal attention, adaptive noise and encrypted aggregation. Compare each task against a matched centralized model using identical evaluation units and a fixed scoring rule. Assess privacy and resource cost separately.
 

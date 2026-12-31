@@ -82,6 +82,10 @@ def views():
     sound = execute("sound", "audit_sound.py")
     require("135 fits, 30105 class rows, 11 rejections" in sound, "VGGSound checks")
     print(sound)
+    crema = execute("crema", "verify_summary.py")
+    require("PASS 105 confusion matrices, all 7 summaries and 35 fold differences" in crema,
+            "CREMA-D aggregate checks")
+    print(crema)
     frequency = execute("sound", "class_check.py")
     require("223 omissions, 3 frequency groups" in frequency, "class checks")
     print(frequency)
@@ -280,6 +284,21 @@ fema-checks/rebuild/fits.csv
 fema-checks/rebuild/rdp_check.py
 fema-checks/rebuild/run.py
 fema-checks/rebuild/summary.csv
+fema-checks/crema/README.md
+fema-checks/crema/audit.py
+fema-checks/crema/check_rotations.py
+fema-checks/crema/features.py
+fema-checks/crema/fetch.py
+fema-checks/crema/fit.py
+fema-checks/crema/inventory.py
+fema-checks/crema/out/fits.csv
+fema-checks/crema/out/fold-0.json
+fema-checks/crema/out/fold-1.json
+fema-checks/crema/out/fold-2.json
+fema-checks/crema/out/fold-3.json
+fema-checks/crema/out/fold-4.json
+fema-checks/crema/out/summary.csv
+fema-checks/crema/verify_summary.py
 fema-checks/sound/PLAN.md
 fema-checks/sound/CLASS-CHECK.md
 fema-checks/sound/class_check.py
