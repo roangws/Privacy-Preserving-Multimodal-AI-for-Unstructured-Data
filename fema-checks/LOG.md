@@ -107,3 +107,7 @@ A second guarded run reproduced the 100 aggregate rows byte for byte.
 ## Fixed-work time results · 31 December 2026
 
 [Results following b1ea6a2](real/TIMING.md) · [Four conditions](real/timing-summary.csv). All 80 measured synthetic pairs completed. For 1,800 versus 6,000 fitting rows, median ratios were 10.50× versus 5.78× with one worker and 11.13× versus 5.55× with five. The ratio fell with fitting size in every matched comparison. Additional elapsed time was roughly 0.83–1.05 seconds per 24 steps across cell medians. These synthetic measurements include local transfers and checks, exclude setup and provide no network or historical estimate.
+
+## VGGSound training-feature plan · 31 December 2026
+
+[Fixed protocol](sound/PLAN.md). Before fitting, specify a source-disjoint five-fold comparison of nine conditions on paired VGGSound audio and video embeddings. The public shard and class frequencies were inspected. No official evaluation rows enter fitting or scoring. The new task is reported separately.

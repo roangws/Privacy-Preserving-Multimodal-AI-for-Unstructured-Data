@@ -213,6 +213,7 @@ fema-checks/real/large.csv
 fema-checks/real/large.json
 fema-checks/real/large-summary.csv
 fema-checks/requirements.txt
+fema-checks/sound/PLAN.md
 fema-checks/test_verify.py
 fema-checks/verify.py
 """.split()
