@@ -73,3 +73,7 @@ The [next aggregate-only sensitivity plan](real/BOUNDS.md) asks which contrast d
 ## Fitting-only and cross-client preprocessing · 31 December 2026
 
 [Results following a268263](real/OBSERVERS.md). In all 22 synthetic cases, validation and evaluation perturbations left fitting coordinates unchanged. Replacing one fitting row and refitting the pooled transform changed the projected geometry sampled from all nine other clients in each case. Freezing that transform eliminated those changes. The observer inventory distinguishes the program holding all inputs from the addition process and the public aggregate outputs. No privacy budget follows. [Measurements](real/projection.csv)
+
+## Selection chronology plan · 31 December 2026
+
+[Fixed synthetic cases](real/SELECTION.md) check validation-only threshold selection, both kinds of ties, evaluation score changes and the order of scoring in each fold or worker block. No new evaluation on real movies.

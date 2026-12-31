@@ -164,6 +164,7 @@ fema-checks/real/contrasts.csv
 fema-checks/real/resampled.csv
 fema-checks/real/PROTOCOL.md
 fema-checks/real/PROJECTION.md
+fema-checks/real/SELECTION.md
 fema-checks/real/OBSERVERS.md
 fema-checks/real/projection.py
 fema-checks/real/projection.csv
