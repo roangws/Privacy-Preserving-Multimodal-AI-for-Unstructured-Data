@@ -1,10 +1,11 @@
 # Inspect the data
 
-All records in this folder are **synthetic checks**. There are no original model scores, raw dataset records or budgets for trained models in these files. The CSVs are reproducible views of the records linked below.
+All records in this folder are **synthetic checks**. There are no original model scores, raw dataset records or budgets for trained models in these files. The four CSVs in this directory are reproducible views of the records linked below. The separate training log contains the recorded round measurements.
 
 | File | Unit of observation | How to read it |
 |---|---|---|
 | [checks.csv](checks.csv) | One test category | The count is defined by the unit column. Rejection counts are intentionally invalid inputs caught by the software. Do not add unlike counts. |
+| [integration/rounds.csv](../integration/rounds.csv) | One step of a paired synthetic training trajectory | 144 steps across 24 pairs. See [field definitions and limitations](../integration/README.md). |
 | [aggregation.csv](aggregation.csv) | One seed and vector length | 72 rows in execution order. Compare neighboring lengths within a seed. [Source and environment](../measurements.jsonl) |
 | [accounting.csv](accounting.csv) | One public schedule and Rényi order | Compare a complete synthetic calculation against one deliberately omitted query. [Source](../accounting/diagnostics.json) |
 | [scores.csv](scores.csv) | One scoring rule on a specified fixture | The numerator and denominator are reduced fractions. Use the [hand calculations](../evaluation/README.md) for the original counts. [Source](../evaluation/diagnostics.json) |

@@ -1,4 +1,5 @@
 scope,check,count,unit,result,source
+synthetic,integration,144,rounds within numerical tolerance,pass,integration/rounds.csv
 synthetic,primary_comparison,20,invalid inputs rejected,pass,comparison/primary.py
 synthetic,allocation_comparison,44,invalid inputs rejected,pass,comparison/paired.py
 synthetic,scoring,12,invalid inputs rejected,pass,evaluation/diagnostics.json

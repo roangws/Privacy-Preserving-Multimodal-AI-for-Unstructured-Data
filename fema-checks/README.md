@@ -4,6 +4,10 @@ These checks examine how to evaluate the full FEMA system and its components usi
 
 [Check history](LOG.md) · [CSV data](data/README.md) · [Offline audit](audit.py) · [SHA-256 file list](SHA256SUMS)
 
+## Multi-round update path
+
+[Integration results](integration/README.md) compare clear and encrypted training from synthetic inputs through cross-attention, perturbation and aggregation. [Inspect all 144 rounds](integration/rounds.csv).
+
 ## Full-system and allocation comparisons
 
 [Comparison checks](comparison/README.md) cover pairing, selection chronology, score gaps, retention and variation across folds.

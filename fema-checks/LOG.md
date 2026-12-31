@@ -1,6 +1,6 @@
 # FEMA verification log
 
-All entries below concern synthetic tests or consistency checks. Times are Pacific on 31 December 2026. The component times mark commits. The comparison times mark local analysis stages subsequently added to Git. The [commit history](https://github.com/roangws/Privacy-Preserving-Multimodal-AI-for-Unstructured-Data/commits/main/fema-checks/) preserves changes to code and records.
+All entries below concern synthetic tests or consistency checks. Times are Pacific on 31 December 2026. The first three component studies use commit times. The integration entry uses the completion time. The comparison times mark local analysis stages subsequently added to Git. The [commit history](https://github.com/roangws/Privacy-Preserving-Multimodal-AI-for-Unstructured-Data/commits/main/fema-checks/) preserves changes to code and records.
 
 | Time | Check | Recorded outcome | Evidence |
 |---|---|---|---|
@@ -10,6 +10,7 @@ All entries below concern synthetic tests or consistency checks. Times are Pacif
 | 09:59 | Scores and source groups | 12 invalid scoring inputs and 10 invalid assignment cases rejected. Unique row IDs alone missed a source split. | [Plan eac85d2](https://github.com/roangws/Privacy-Preserving-Multimodal-AI-for-Unstructured-Data/commit/eac85d243914ec642da438d7267288f62eed59b7) · [Results e29fb9f](https://github.com/roangws/Privacy-Preserving-Multimodal-AI-for-Unstructured-Data/commit/e29fb9fdd693d0f293e94d6d3279ca8921de6f48) · [Rows](data/scores.csv) |
 | 10:09 | Full system versus centralized | 20 invalid inputs rejected. Checked the ratio of task means, signed gap, missing pairs, fold spread and zero denominators. | [Checks](comparison/primary.py) · [Test inventory](data/checks.csv) |
 | 10:12 | Repository audit | Four CSV views checked against saved diagnostics and software tests. File checksums cover all published FEMA checks and the main overview. | [Verification code](audit.py) · [Checksums](SHA256SUMS) |
+| 10:31 | Multi-round integration | 144 synthetic rounds within tolerance. No decision disagreements. A deliberately unweighted control diverged when client sizes differed. | [Plan e119056](https://github.com/roangws/Privacy-Preserving-Multimodal-AI-for-Unstructured-Data/commit/e11905601d02f59818da6d2222c238b9f13501da) · [Rounds](integration/rounds.csv) · [Report](integration/README.md) |
 
 The accounting verifier initially used a version-specific Python option. Explicit length and finite-number checks replaced it before the recorded software package was committed. A repeat produced identical accounting diagnostics.
 

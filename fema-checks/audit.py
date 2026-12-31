@@ -1,4 +1,5 @@
 """Rebuild the public CSV views from saved diagnostics and in-memory tests."""
+import ast
 import csv
 import hashlib
 import io
@@ -41,6 +42,10 @@ def views():
             "Unexpected aggregation test count")
     require("PASS" in execute("accounting", "verify.py"), "Accounting verification")
     require("PASS" in execute("evaluation", "run.py", "--verify"), "Scoring verification")
+    integrated = ast.literal_eval(execute("integration", "verify_integration.py"))
+    require(integrated["rounds"] == 144 and integrated["decision_differences"] == 0,
+            "Unexpected integration result in archived data")
+    require("OK" in execute("integration", "test_verify.py"), "Integration controls")
     primary = execute("comparison", "primary.py", "--test")
     paired = execute("comparison", "paired.py", "--test")
     require("20 rejections" in primary and "44 rejection checks" in paired, "Comparison checks")
@@ -64,6 +69,7 @@ def views():
     exports["scores.csv"] = table("fixture metric reduced_numerator reduced_denominator fraction", scores)
     rejected = sum(r["invalid_traces_rejected"] for r in account["curves"].values())
     exports["checks.csv"] = table("scope check count unit result source", [
+        ["synthetic", "integration", integrated["rounds"], "rounds within numerical tolerance", "pass", "integration/rounds.csv"],
         ["synthetic", "primary_comparison", 20, "invalid inputs rejected", "pass", "comparison/primary.py"],
         ["synthetic", "allocation_comparison", 44, "invalid inputs rejected", "pass", "comparison/paired.py"],
         ["synthetic", "scoring", metrics["invalid_score_inputs_rejected"], "invalid inputs rejected", "pass", "evaluation/diagnostics.json"],
@@ -105,6 +111,13 @@ fema-checks/evaluation/README.md
 fema-checks/evaluation/checks.py
 fema-checks/evaluation/diagnostics.json
 fema-checks/evaluation/run.py
+fema-checks/integration/PROTOCOL.md
+fema-checks/integration/README.md
+fema-checks/integration/requirements.txt
+fema-checks/integration/rounds.csv
+fema-checks/integration/run.py
+fema-checks/integration/test_verify.py
+fema-checks/integration/verify_integration.py
 fema-checks/measurements.jsonl
 fema-checks/requirements.txt
 fema-checks/test_verify.py
@@ -133,4 +146,4 @@ if __name__ == "__main__":
         require(path.read_bytes() == payload, "Inconsistent export " + name)
     if write:
         checksum.write_bytes(manifest())
-    print("PASS aggregation, saved accounting curves, scoring, source groups, comparisons and CSV views")
+    print("PASS multi-round integration, aggregation, saved accounting curves, scoring, source groups, comparisons and CSV views")

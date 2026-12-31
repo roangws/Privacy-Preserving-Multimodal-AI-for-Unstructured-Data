@@ -10,6 +10,7 @@ The public records cover synthetic component tests and analysis software. **Orig
 
 | Check | What was verified | Inspect the data |
 |---|---|---|
+| Multi-round integration | 144 synthetic rounds across 24 paired trajectories. No decision differences between encrypted and clear updates. | [Round data](fema-checks/integration/rounds.csv) · [Controls and limits](fema-checks/integration/README.md) |
 | Full FEMA versus centralized | Pairing, test chronology, percentage-point gap and retention. All 20 invalid cases were rejected. | [Test log](fema-checks/data/checks.csv) · [Calculation](fema-checks/comparison/README.md) |
 | Adaptive versus uniform allocation | Pairing, matching of declared conditions and separate fold and initialization variability. All 44 invalid cases were rejected. | [Test code](fema-checks/comparison/paired.py) |
 | Scoring and source groups | A row-only check missed a split source. Group-aware checks caught it. | [Scores](fema-checks/data/scores.csv) · [Control results](fema-checks/evaluation/diagnostics.json) |
