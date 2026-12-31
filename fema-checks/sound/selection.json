@@ -1,0 +1,16 @@
+{
+  "before_support_filter": 309,
+  "classes": 223,
+  "conflicting_sources": 8,
+  "duplicate_sources": 14,
+  "excluded_cross_split_clips": 0,
+  "fold_1": 1410,
+  "fold_2": 1410,
+  "fold_3": 1410,
+  "fold_4": 1410,
+  "fold_5": 1409,
+  "rare_sources": 505,
+  "retained": 7049,
+  "source_videos": 7576,
+  "training_clips": 9258
+}

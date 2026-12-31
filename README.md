@@ -6,7 +6,7 @@
 
 ## Evidence for the article
 
-The repository supports the compact MM-IMDb implementation and its controls. The [training code](fema-checks/real/study.py), [dependencies](fema-checks/real/requirements.txt) and [fixed design](fema-checks/real/PROTOCOL.md) define the new experiment. The tables below can be checked offline from aggregate counts. No redistribution of movies or participant records is implied.
+The repository supports separate compact MM-IMDb and VGGSound implementations and their controls. The [training code](fema-checks/real/study.py), [dependencies](fema-checks/real/requirements.txt) and [fixed design](fema-checks/real/PROTOCOL.md) define the new experiment. The tables below can be checked offline from aggregate counts. No redistribution of movies or participant records is implied.
 
 | Question | Code or protocol | Evidence |
 |---|---|---|
@@ -18,7 +18,13 @@ The repository supports the compact MM-IMDb implementation and its controls. The
 
 The original three-task training records, per-run privacy accounts and underlying participant data are outside this evidence base. The simulator does not establish protection in deployment.
 
-## What can be checked today
+## Sound events from audio and video
+
+[New VGGSound study](fema-checks/sound/README.md) · [Protocol](fema-checks/sound/PLAN.md) · [Scores and fold gaps](fema-checks/sound/summary.csv) · [135 fit records](fema-checks/sound/fits.csv)
+
+On 7,049 training sources in 223 classes, encrypted adaptive top-1 accuracy reached 50.95% versus 52.67% centralized, 25.77% audio alone and 35.52% video alone. This uses a selected training shard and a single-label metric. Do not pool it with movie micro-F1. Neither experiment establishes a privacy guarantee.
+
+## Movie genres from plots and posters
 
 [Independent check of 725 fit records](fema-checks/real/RECONCILIATION.md) · [Scores, step counts, timing and traffic](fema-checks/real/reconciliation.csv). The estimated 10,920 encrypted steps comprise 9,120 reported in fit counters and 1,800 inferred from the replay schedule.
 

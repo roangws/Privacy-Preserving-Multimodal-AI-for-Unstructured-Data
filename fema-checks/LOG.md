@@ -111,3 +111,9 @@ A second guarded run reproduced the 100 aggregate rows byte for byte.
 ## VGGSound training-feature plan · 31 December 2026
 
 [Fixed protocol](sound/PLAN.md). Before fitting, specify a source-disjoint five-fold comparison of nine conditions on paired VGGSound audio and video embeddings. The public shard and class frequencies were inspected. No official evaluation rows enter fitting or scoring. The new task is reported separately.
+
+## Compact VGGSound evidence · 31 December 2026
+
+[Results following 694b7be](sound/README.md) · [Summary](sound/summary.csv). The five source-disjoint training rotations included 7,049 videos from 223 classes and 135 fits. Adaptive encrypted top-1 accuracy was 50.95% versus 52.67% centralized and 50.97% uniform. Both inputs beat either single-input control in all 15 pairs. Clear and encrypted adaptive predictions agreed across 21,147 repeated decisions. The public feature shard is a selected subset. No original accuracy or privacy claim is validated.
+
+A [separate artificial-session plan](sound/README.md#iemocap-engineering-check-plan) covers input alignment and session separation without accessing licensed participant data.

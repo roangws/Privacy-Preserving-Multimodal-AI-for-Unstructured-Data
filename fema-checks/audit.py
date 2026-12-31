@@ -79,6 +79,9 @@ def views():
     require("80 synthetic timing pairs, 4 crossed conditions, 15 rejections" in timing,
             "Fixed-work timing")
     print(timing)
+    sound = execute("sound", "audit_sound.py")
+    require("135 fits, 30105 class rows, 11 rejections" in sound, "VGGSound checks")
+    print(sound)
     primary = execute("comparison", "primary.py", "--test")
     paired = execute("comparison", "paired.py", "--test")
     require("20 rejections" in primary and "44 rejection checks" in paired, "Comparison checks")
@@ -214,6 +217,14 @@ fema-checks/real/large.json
 fema-checks/real/large-summary.csv
 fema-checks/requirements.txt
 fema-checks/sound/PLAN.md
+fema-checks/sound/README.md
+fema-checks/sound/prepare.py
+fema-checks/sound/train.py
+fema-checks/sound/audit_sound.py
+fema-checks/sound/fits.csv
+fema-checks/sound/summary.csv
+fema-checks/sound/support.csv
+fema-checks/sound/selection.json
 fema-checks/test_verify.py
 fema-checks/verify.py
 """.split()
