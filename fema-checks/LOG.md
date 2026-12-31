@@ -87,3 +87,7 @@ A second guarded run reproduced the 100 aggregate rows byte for byte.
 ## Independent reporting audit plan · 31 December 2026
 
 [Reconciliation plan](real/RECONCILIATION.md). Rebuild the four fit grids from public aggregate counts and distinguish recorded encrypted steps from schedule-derived totals. Recalculate paired gaps, timing and traffic using separate code.
+
+## Fit and cost reconciliation · 31 December 2026
+
+[Audit following c461141](real/RECONCILIATION.md). Recomputed micro-F1 from aggregate counts for all 725 fit records. All paired contrasts checked against the summaries agreed at published precision. The 10,920 encrypted steps include 9,120 reported in fit counters and 1,800 inferred from 75 completed encrypted replay fits. The 5.89 large-sample timing ratio is a median of paired ratios. Traffic is a median of per-fit averages. All 14 altered inputs were rejected. [Four-grid totals](real/reconciliation.csv)

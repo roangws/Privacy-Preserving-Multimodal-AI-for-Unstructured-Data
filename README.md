@@ -6,6 +6,8 @@
 
 ## What can be checked today
 
+[Independent check of 725 fit records](fema-checks/real/RECONCILIATION.md) · [Scores, step counts, timing and traffic](fema-checks/real/reconciliation.csv). The estimated 10,920 encrypted steps comprise 9,120 reported in fit counters and 1,800 inferred from the replay schedule.
+
 **[Fresh comparison on 2,519 reserved movies](fema-checks/real/RESERVED.md)** · [All 14 conditions](fema-checks/real/fresh-summary.csv). Both inputs beat either single-input control in all 20 seeds. Adaptive scored 48.97 micro-F1 versus 53.95 centralized. The loss persisted at a common decision threshold. Reducing noise helped, with no evidence of equivalent privacy.
 
 [Split similarity screen](fema-checks/real/SCREEN.md) found two reserved movies with a plot or poster cosine similarity of at least 0.99 to a fitting or validation movie. Shared film identity remains unknown. With predictions fixed, excluding any two evaluation movies preserves the mean deficit to centralized training and the gains over single-input controls.

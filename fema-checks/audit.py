@@ -67,6 +67,10 @@ def views():
     selection = execute("real", "audit_selection.py")
     require("PASS 3625 synthetic selections and 32625 candidate scores" in selection, "Threshold audit")
     print(selection)
+    ledger = execute("real", "reconcile.py")
+    require("725 fits, 9120 recorded steps, 1800 inferred steps, 14 rejections" in ledger,
+            "Fit reconciliation")
+    print(ledger)
     primary = execute("comparison", "primary.py", "--test")
     paired = execute("comparison", "paired.py", "--test")
     require("20 rejections" in primary and "44 rejection checks" in paired, "Comparison checks")
@@ -168,6 +172,8 @@ fema-checks/real/resampled.csv
 fema-checks/real/PROTOCOL.md
 fema-checks/real/PROJECTION.md
 fema-checks/real/RECONCILIATION.md
+fema-checks/real/reconcile.py
+fema-checks/real/reconciliation.csv
 fema-checks/real/SELECTION.md
 fema-checks/real/SELECTION-RESULTS.md
 fema-checks/real/selection.py

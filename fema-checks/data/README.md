@@ -1,5 +1,7 @@
 # Inspect the data
 
+[Cross-study aggregate audit](../real/reconciliation.csv) · [Which measurements were recorded or inferred](../real/RECONCILIATION.md)
+
 See the [real MM-IMDb measurements](../real/README.md) for aggregate scores, traffic, timing and controls.
 
 All records in this folder are **synthetic checks**. There are no original model scores, raw dataset records or budgets for trained models in these files. The four CSVs in this directory are reproducible views of the records linked below. The separate training log contains the recorded round measurements.

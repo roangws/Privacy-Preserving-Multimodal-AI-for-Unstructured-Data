@@ -38,6 +38,8 @@ Yes, under this local simulation. Encrypted training finished on two disjoint sa
 
 [Threshold selection checks](SELECTION-RESULTS.md) exercise the original driver loops with synthetic logits, row tags and an independent score calculation.
 
+[Independent reconciliation](RECONCILIATION.md) covers the 725 recorded fits, step counts, paired differences and traffic. [Four-grid summary](reconciliation.csv)
+
 ## Interpretation
 
 Scores use a 0–100 scale. Micro-F1 counts decisions across genres together. Macro-F1 gives all 23 genres equal weight. Exact match requires the whole genre set to be correct. Retention is a ratio of mean micro-F1 scores. A 91% ratio therefore does not mean 91% accuracy. Gaps use unrounded values. We averaged seeds within fold and then the five folds equally. Fold SD is descriptive. Overlapping fit sets and repeated evaluation items across seeds preclude treating fits as independent observations.
@@ -45,7 +47,7 @@ Scores use a 0–100 scale. Micro-F1 counts decisions across genres together. Ma
 - Masking either standardized input at evaluation reduced performance, especially when the plot was missing. This does not compare retrained unimodal models.
 - With uneven clients, sample weighting reproduced the initial pooled clean gradient within 1e−10. It also changed the aggregate noise variance. In the larger sample sorting clients by labels changed adaptive micro-F1 by −0.00035 points. All clients contributed each round. General robustness to client shifts or dropout remains open.
 - The independent NumPy check covered all 3,895 derivatives on four fitting cases per sample, with maximum discrepancy below 1.7e−11. A deliberately wrong attention axis changed logits. A missing contribution triggered rejection. No encrypted sum reached the 1e−5 error threshold. One final label decision changed in the larger study despite identical selected thresholds.
-- Median adaptive traffic per round was about 3.314 MB uploaded by ten clients combined and 0.331 MB for one reply, in decimal units. Training time includes local transfers and excludes preprocessing, key setup, validation and network latency. One CPU worker ran the small study and five concurrent fold workers ran the larger study on an Apple M5 Pro with 64 GB. Compare timing within each sample only. The median of paired ratios can differ from the ratio of medians.
+- Across adaptive fits, median traffic averaged over each fit’s 24 updates was about 3.314 MB uploaded by ten clients combined and 0.331 MB for one reply, in decimal units. Training time includes local transfers and excludes preprocessing, key setup, validation and network latency. One CPU worker ran the small study and five concurrent fold workers ran the larger study on an Apple M5 Pro with 64 GB. Compare timing within each sample only. The median of paired ratios can differ from the ratio of medians.
 - Among the first 3,003 candidates we skipped three duplicate posters. Across 13,024 candidates we skipped two duplicate plots and 22 duplicate posters in total. Accepted samples share no exact ID, plot vector or poster vector. Near duplicates may remain. Eight pseudorandom noise streams recur across samples under the fixed seed formula. The samples should not be treated as independent replications of the entire pipeline.
 
 ## Inspect or repeat
