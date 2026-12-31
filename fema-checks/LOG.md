@@ -125,3 +125,7 @@ A [separate artificial-session plan](sound/README.md#iemocap-engineering-check-p
 ## Sound class frequency and sensitivity · 31 December 2026
 
 [Post hoc analysis](sound/CLASS-CHECK.md) · [Full contrasts](sound/class-check.csv). Using the 135 existing fits, encrypted adaptive accuracy trailed centralized by 13.89 points in 67 classes with 10–19 sources each and led by 2.90 in 48 classes with at least 40. The directions held in every paired fit in these two groups. Uniform showed a similar pattern. Omitting one class at a time did not reverse any overall contrast on either metric. All 36 subgroup scores matched an independent SQL calculation. This analysis does not establish causation, performance on excluded classes or new independent evidence.
+
+## New per-record comparison · 31 December 2026
+
+[Plan 77a8062 and results](rebuild/README.md). Completed 180 fits. The stricter matched single-fit bound gave 37.76 micro-F1 on movies and 3.24% accuracy on sound for encrypted adaptive training, below 53.61 and 51.41% centralized. Loss-based membership AUC moved toward 50% on both tasks. The independent accountant checked 10,080 Gaussian blocks. Results concern fixed fitting slots and ideal arithmetic, without protection for the whole experiment or its operator. The [exploratory follow-up](rebuild/START.md) will compare private updates with a separate calibration model.

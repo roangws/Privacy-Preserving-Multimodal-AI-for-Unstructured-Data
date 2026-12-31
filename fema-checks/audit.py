@@ -85,6 +85,9 @@ def views():
     frequency = execute("sound", "class_check.py")
     require("223 omissions, 3 frequency groups" in frequency, "class checks")
     print(frequency)
+    rebuilt = execute("rebuild", "audit_rebuild.py")
+    require("180 fits, 3360 Gaussian steps, 20 rejections" in rebuilt, "rebuild")
+    print(rebuilt)
     fixture = execute("sound", "iemocap_fixture.py")
     require("5 rotations, 12 rejections" in fixture, "Synthetic session checks")
     with (ROOT / 'sound/iemocap-checks.csv').open() as stream:
@@ -226,6 +229,15 @@ fema-checks/real/large.csv
 fema-checks/real/large.json
 fema-checks/real/large-summary.csv
 fema-checks/requirements.txt
+fema-checks/rebuild/PROTOCOL.md
+fema-checks/rebuild/README.md
+fema-checks/rebuild/START.md
+fema-checks/rebuild/audit_rebuild.py
+fema-checks/rebuild/events.csv
+fema-checks/rebuild/fits.csv
+fema-checks/rebuild/rdp_check.py
+fema-checks/rebuild/run.py
+fema-checks/rebuild/summary.csv
 fema-checks/sound/PLAN.md
 fema-checks/sound/CLASS-CHECK.md
 fema-checks/sound/class_check.py
