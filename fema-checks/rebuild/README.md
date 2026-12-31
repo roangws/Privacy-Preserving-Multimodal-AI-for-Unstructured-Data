@@ -22,6 +22,8 @@ The analytical result concerns **one idealized training run** conditional on fix
 
 [Calibration-only controls](START.md) showed that most performance came from initial training on separate, unprotected examples. Four encrypted adaptive updates added 0.35 movie points and 0.01 sound points on average. Only two of five sound fold means improved.
 
+[Paired membership ranking checks](RANKS.md) compare the two allocation rules, show how each fold or seed affected the mean, and include a calibration-only reference for ranking two samples unseen by the initial model.
+
 ## Verification
 
 In Python 3.12 run these commands from the repository root.

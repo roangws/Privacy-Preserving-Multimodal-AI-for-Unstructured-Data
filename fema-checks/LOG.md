@@ -133,3 +133,7 @@ A [separate artificial-session plan](sound/README.md#iemocap-engineering-check-p
 ## Separating initialization from private updates · 31 December 2026
 
 [Follow-up to 0688266](rebuild/START.md). Across 100 comparisons with calibration-only controls, encrypted adaptive updates added 0.350 movie points and 0.009 sound points. Movie gains held across five seeds. Only two of five sound fold means improved. Calibration inputs and labels are outside the single-fit bound. The accountant matched all 720 additional block events. This is exploratory evidence on reused internal examples.
+
+## Paired membership ranking audit · 31 December 2026
+
+[All 38 contrasts](rebuild/RANKS.md) reuse 280 existing records. At the stricter bound, adaptive training lowered the membership ranking AUC relative to unperturbed centralized training in all five paired units on both tasks. The adaptive versus uniform direction could reverse after a single omission. Calibration-only ranking was 50.228% on movies and 49.972% on sound even before either set entered training. All 1,521 artificial tie and ordering checks passed. This is a post hoc sensitivity check of one observer, without evidence of general resistance to inference.

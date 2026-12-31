@@ -91,6 +91,9 @@ def views():
     initialized = execute("rebuild", "audit_start.py")
     require("100 calibration comparisons, 240 Gaussian steps, 5 rejections" in initialized, "initial model")
     print(initialized)
+    ranks = execute("rebuild", "rank_pairs.py")
+    require("38 rank and utility contrasts, 10 rejections" in ranks, "pairwise ranking")
+    print(ranks)
     fixture = execute("sound", "iemocap_fixture.py")
     require("5 rotations, 12 rejections" in fixture, "Synthetic session checks")
     with (ROOT / 'sound/iemocap-checks.csv').open() as stream:
@@ -233,6 +236,9 @@ fema-checks/real/large.json
 fema-checks/real/large-summary.csv
 fema-checks/requirements.txt
 fema-checks/rebuild/PROTOCOL.md
+fema-checks/rebuild/RANKS.md
+fema-checks/rebuild/rank_pairs.py
+fema-checks/rebuild/rank-pairs.csv
 fema-checks/rebuild/README.md
 fema-checks/rebuild/START.md
 fema-checks/rebuild/audit_start.py
