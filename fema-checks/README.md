@@ -1,6 +1,6 @@
 # FEMA component checks
 
-These checks examine how to evaluate the full FEMA system and its components using synthetic inputs. No original FEMA training records, private datasets, keys, model weights or manuscript files are included.
+The [new MM-IMDb study](real/README.md) covers 270 compact model fits on real features. The component tests below use synthetic inputs. No original FEMA training records, private datasets, keys, model weights or manuscript files are included.
 
 [Check history](LOG.md) · [CSV data](data/README.md) · [Offline audit](audit.py) · [SHA-256 file list](SHA256SUMS)
 

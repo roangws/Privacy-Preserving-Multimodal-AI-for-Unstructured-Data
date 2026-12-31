@@ -27,3 +27,11 @@ The [additional protocol](real/STRESS.md) adds missing inputs, unequal client si
 ## 10:37 Pacific · Larger replication specified
 
 The [disjoint replication plan](real/REPLICATION.md) fixes up to 10,000 additional training movies, five new initializations and a client distribution stress before any model outcomes were inspected.
+
+## Real-feature results · 31 December 2026
+
+- **3,000 movies.** [70 fits](real/small.csv) and 1,200 encrypted rounds. Adaptive micro-F1 was 48.895 versus 52.199 centralized. The adaptive gap versus uniform was +0.171 points and versus fixed was −0.274. No adaptive decisions changed with encryption. [Fold results](real/small-summary.csv)
+- **10,000 additional movies.** [200 fits](real/large.csv) and 3,600 encrypted rounds. Adaptive scored 49.329 versus 54.154 centralized. Adaptive minus uniform was +0.002 points and adaptive minus fixed was −0.186. The latter was negative on all five folds. One adaptive label decision changed with encryption. [Fold results](real/large-summary.csv)
+- **Stress results.** Missing plot features had the greater impact in both samples. Sample weighting with uneven clients reduced micro-F1 versus equal weighting. All derivative controls passed and all sums were below tolerance. [Measurements, timing, shared noise streams and limits](real/README.md)
+
+These new estimates address a compact implementation on internal training splits only. No formal privacy or historical performance claim is established.

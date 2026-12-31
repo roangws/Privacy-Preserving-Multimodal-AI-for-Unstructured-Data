@@ -46,6 +46,9 @@ def views():
     require(integrated["rounds"] == 144 and integrated["decision_differences"] == 0,
             "Unexpected integration result in archived data")
     require("OK" in execute("integration", "test_verify.py"), "Integration controls")
+    real = execute("real", "report.py")
+    require("small " in real and "large " in real, "Both real samples required")
+    print("PASS real-feature summaries for both samples")
     primary = execute("comparison", "primary.py", "--test")
     paired = execute("comparison", "paired.py", "--test")
     require("20 rejections" in primary and "44 rejection checks" in paired, "Comparison checks")
@@ -123,6 +126,16 @@ fema-checks/real/PROTOCOL.md
 fema-checks/real/REPLICATION.md
 fema-checks/real/STRESS.md
 fema-checks/real/requirements.txt
+fema-checks/real/README.md
+fema-checks/real/study.py
+fema-checks/real/combine.py
+fema-checks/real/report.py
+fema-checks/real/small.csv
+fema-checks/real/small.json
+fema-checks/real/small-summary.csv
+fema-checks/real/large.csv
+fema-checks/real/large.json
+fema-checks/real/large-summary.csv
 fema-checks/requirements.txt
 fema-checks/test_verify.py
 fema-checks/verify.py

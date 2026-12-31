@@ -1,0 +1,144 @@
+[
+  {
+    "accepted": 3000,
+    "constant": {
+      "exact": 1,
+      "fn": 734,
+      "fp": 1644,
+      "macro": 8.01382458733974,
+      "micro": 38.868894601542415,
+      "n": 600,
+      "tp": 756
+    },
+    "fit_rows": 1800,
+    "fold": 1,
+    "missing_client_rejected": true,
+    "no_exact_overlap": true,
+    "preceding_rows": 0,
+    "reference": {
+      "coordinates": 3895,
+      "derivative_max": 1.6371697617381664e-11,
+      "forward_max": 2.220446049250313e-16,
+      "incorrect_axis_max": 0.1337593043971756
+    },
+    "scanned": 3003,
+    "skipped": {
+      "id_repeat": 0,
+      "invalid": 0,
+      "plot_repeat": 0,
+      "poster_repeat": 3
+    },
+    "study": "small",
+    "test_rows": 600,
+    "truncated": 0,
+    "validation_rows": 600
+  },
+  {
+    "accepted": 3000,
+    "constant": {
+      "exact": 19,
+      "fn": 840,
+      "fp": 1150,
+      "macro": 6.693608933526055,
+      "micro": 39.51367781155015,
+      "n": 600,
+      "tp": 650
+    },
+    "fit_rows": 1800,
+    "fold": 2,
+    "no_exact_overlap": true,
+    "preceding_rows": 0,
+    "scanned": 3003,
+    "skipped": {
+      "id_repeat": 0,
+      "invalid": 0,
+      "plot_repeat": 0,
+      "poster_repeat": 3
+    },
+    "study": "small",
+    "test_rows": 600,
+    "truncated": 0,
+    "validation_rows": 600
+  },
+  {
+    "accepted": 3000,
+    "constant": {
+      "exact": 16,
+      "fn": 884,
+      "fp": 1171,
+      "macro": 6.600831715012658,
+      "micro": 37.97162692423785,
+      "n": 600,
+      "tp": 629
+    },
+    "fit_rows": 1800,
+    "fold": 3,
+    "no_exact_overlap": true,
+    "preceding_rows": 0,
+    "scanned": 3003,
+    "skipped": {
+      "id_repeat": 0,
+      "invalid": 0,
+      "plot_repeat": 0,
+      "poster_repeat": 3
+    },
+    "study": "small",
+    "test_rows": 600,
+    "truncated": 0,
+    "validation_rows": 600
+  },
+  {
+    "accepted": 3000,
+    "constant": {
+      "exact": 23,
+      "fn": 876,
+      "fp": 1150,
+      "macro": 6.7601651585453615,
+      "micro": 39.08598917618761,
+      "n": 600,
+      "tp": 650
+    },
+    "fit_rows": 1800,
+    "fold": 4,
+    "no_exact_overlap": true,
+    "preceding_rows": 0,
+    "scanned": 3003,
+    "skipped": {
+      "id_repeat": 0,
+      "invalid": 0,
+      "plot_repeat": 0,
+      "poster_repeat": 3
+    },
+    "study": "small",
+    "test_rows": 600,
+    "truncated": 0,
+    "validation_rows": 600
+  },
+  {
+    "accepted": 3000,
+    "constant": {
+      "exact": 0,
+      "fn": 718,
+      "fp": 1619,
+      "macro": 8.25188173977601,
+      "micro": 40.06155424467812,
+      "n": 600,
+      "tp": 781
+    },
+    "fit_rows": 1800,
+    "fold": 5,
+    "no_exact_overlap": true,
+    "preceding_rows": 0,
+    "scanned": 3003,
+    "skipped": {
+      "id_repeat": 0,
+      "invalid": 0,
+      "plot_repeat": 0,
+      "poster_repeat": 3
+    },
+    "study": "small",
+    "test_rows": 600,
+    "truncated": 0,
+    "validation_rows": 600
+  }
+]

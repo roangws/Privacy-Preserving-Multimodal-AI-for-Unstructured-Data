@@ -6,7 +6,11 @@
 
 ## What can be checked today
 
-The public records cover synthetic component tests and analysis software. **Original full-model results remain unverified.** No original fold predictions, training logs or per-run privacy guarantees are available here.
+**Real-data check.** On 10,000 MM-IMDb training movies, compact encrypted adaptive FEMA scored 49.33 micro-F1 versus 54.15 centralized, 49.33 uniform and 49.52 fixed allocation. Adaptive training retained 91.09% of centralized micro-F1 and trailed fixed allocation in all five folds. One label decision changed in 1,150,000 comparisons with matched clear aggregation.
+
+[Read both samples and limitations](fema-checks/real/README.md) · [3,000-movie data](fema-checks/real/small-summary.csv) · [10,000-movie data](fema-checks/real/large-summary.csv)
+
+These are new internal checks on frozen features with simulated clients and reproducible noise. They establish no privacy guarantee. **Original full-model results remain unverified.** No original fold predictions, training logs or per-run privacy guarantees are available here.
 
 | Check | What was verified | Inspect the data |
 |---|---|---|
