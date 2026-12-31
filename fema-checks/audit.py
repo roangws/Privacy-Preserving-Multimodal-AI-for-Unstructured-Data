@@ -122,6 +122,7 @@ fema-checks/integration/run.py
 fema-checks/integration/test_verify.py
 fema-checks/integration/verify_integration.py
 fema-checks/measurements.jsonl
+fema-checks/real/ATTRIBUTION.md
 fema-checks/real/PROTOCOL.md
 fema-checks/real/REPLICATION.md
 fema-checks/real/STRESS.md

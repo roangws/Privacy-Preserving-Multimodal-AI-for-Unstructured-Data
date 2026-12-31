@@ -35,3 +35,7 @@ The [disjoint replication plan](real/REPLICATION.md) fixes up to 10,000 addition
 - **Stress results.** Missing plot features had the greater impact in both samples. Sample weighting with uneven clients reduced micro-F1 versus equal weighting. All derivative controls passed and all sums were below tolerance. [Measurements, timing, shared noise streams and limits](real/README.md)
 
 These new estimates address a compact implementation on internal training splits only. No formal privacy or historical performance claim is established.
+
+## Exploratory attribution plan
+
+After observing the two samples, we specified [seven matched arms, per-genre checks and 5,000 paired movie resamples](real/ATTRIBUTION.md). The original results remain frozen.
