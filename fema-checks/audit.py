@@ -58,6 +58,9 @@ def views():
     screen = execute("real", "audit_similarity.py")
     require("PASS 528 similarity rows" in screen, "Feature similarity screen")
     print(screen)
+    require("2541 count controls and 15 deletion bounds" in execute("real","bounds.py"),
+            "Fixed prediction sensitivity")
+    print("PASS fixed prediction sensitivity")
     primary = execute("comparison", "primary.py", "--test")
     paired = execute("comparison", "paired.py", "--test")
     require("20 rejections" in primary and "44 rejection checks" in paired, "Comparison checks")
@@ -136,6 +139,8 @@ fema-checks/real/FRESH.md
 fema-checks/real/SIMILARITY.md
 fema-checks/real/SCREEN.md
 fema-checks/real/BOUNDS.md
+fema-checks/real/bounds.py
+fema-checks/real/bounds.csv
 fema-checks/real/similarity.py
 fema-checks/real/audit_similarity.py
 fema-checks/real/similarity.csv

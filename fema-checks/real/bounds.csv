@@ -1,0 +1,16 @@
+cutoff,max_movies,contrast,original_gap,lower,upper,direction
+0.95,149,adaptive_minus_centralized,-4.977415,-69.593727,57.630951,unresolved
+0.99,2,adaptive_minus_centralized,-4.977415,-5.495449,-4.503651,negative
+0.999,1,adaptive_minus_centralized,-4.977415,-5.235728,-4.741196,negative
+0.95,149,adaptive_minus_uniform,-0.005930,-62.329731,62.277038,unresolved
+0.99,2,adaptive_minus_uniform,-0.005930,-0.502279,0.491668,unresolved
+0.999,1,adaptive_minus_uniform,-0.005930,-0.253422,0.242181,unresolved
+0.95,149,adaptive_minus_fixed,-0.132311,-62.480078,62.274079,unresolved
+0.99,2,adaptive_minus_fixed,-0.132311,-0.628974,0.364201,unresolved
+0.999,1,adaptive_minus_fixed,-0.132311,-0.379960,0.115259,unresolved
+0.95,149,adaptive_minus_plot_only,1.817485,-59.333080,63.611743,unresolved
+0.99,2,adaptive_minus_plot_only,1.817485,1.331624,2.316871,positive
+0.999,1,adaptive_minus_plot_only,1.817485,1.575225,2.066503,positive
+0.95,149,adaptive_minus_poster_only,6.188385,-53.730321,64.213893,unresolved
+0.99,2,adaptive_minus_poster_only,6.188385,5.715853,6.716747,positive
+0.999,1,adaptive_minus_poster_only,6.188385,5.952780,6.451837,positive

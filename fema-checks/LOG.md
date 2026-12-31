@@ -61,3 +61,7 @@ After observing the two samples, we specified [seven matched arms, per-genre che
 [Screen following fac146e](real/SCREEN.md). Across 32,747,000 reserved-to-prior pairs, two reserved movies passed 0.99 in either modality. One poster matched a fitting example and one plot matched a validation example. At 0.95 the count was 149. No pair reached 0.95 in both modalities. The other two designs had no cross-block matches at 0.99. This cannot establish shared identity or quantify leakage. No rows or scores changed. [All counts](real/similarity.csv)
 
 The [next aggregate-only sensitivity plan](real/BOUNDS.md) asks which contrast directions are robust to excluding flagged evaluation movies with fixed predictions.
+
+## Sensitivity to evaluation exclusions · 31 December 2026
+
+[Aggregate bounds following 9265321](real/bounds.csv). Holding models and thresholds fixed, dropping up to two evaluation movies leaves adaptive 4.50 to 5.50 micro-F1 points behind centralized training and ahead of each single-input model. The limits cannot settle the uniform and fixed comparisons. At the 0.95 screening cutoff all five directions are unresolved. No refitting or removal. [Method and limitations](real/SCREEN.md)

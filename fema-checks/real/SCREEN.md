@@ -26,3 +26,21 @@ out=$(mktemp -d)
 python3 similarity.py "$out/similarity.csv"
 cmp "$out/similarity.csv" similarity.csv
 ~~~
+
+## How much could the two flagged rows change the scores?
+
+For **fixed predictions and thresholds**, omitting any two evaluation movies cannot erase the mean deficit relative to centralized training or the gains over either single-input model. The smaller differences among allocation policies remain unresolved by this check.
+
+| Adaptive minus comparison, micro-F1 points | Original | Lower bound | Upper bound |
+|---|---:|---:|---:|
+| Centralized | −4.977 | −5.496 | −4.503 |
+| Uniform | −0.006 | −0.503 | +0.492 |
+| Fixed 60/40 | −0.132 | −0.629 | +0.365 |
+| Plot only | +1.817 | +1.331 | +2.317 |
+| Poster only | +6.188 | +5.715 | +6.717 |
+
+[Analysis plan](BOUNDS.md) · [Every threshold and comparison](bounds.csv) · [Exact arithmetic and checks](bounds.py)
+
+Two movies account for at most 46 binary decisions per fit. Removing a true positive can only lower or preserve F1. Removing an error can only raise or preserve it. For each arm and seed, subtract up to 46 true positives to obtain the lower limit and up to 46 errors to obtain the upper limit. Subtract opposite limits for each paired comparison and average across the 20 seeds. The limits are rounded outwards. The arithmetic permits combinations of errors that may never occur together, so crossing zero does not establish that a reversal is possible. These are deterministic bounds, not confidence intervals.
+
+With the broader 0.95 screen, 149 evaluation movies were flagged. The corresponding worst-case limits leave all five directions unresolved. This check does not address the effect of retraining or changing validation decisions, and cannot rule out information leakage. No movie was actually removed. Run `python3 bounds.py` with Python 3.12 to repeat the aggregate calculation, including 2,541 exhaustive small-count controls.
