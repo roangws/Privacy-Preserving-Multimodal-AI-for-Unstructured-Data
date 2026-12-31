@@ -65,3 +65,7 @@ The [next aggregate-only sensitivity plan](real/BOUNDS.md) asks which contrast d
 ## Sensitivity to evaluation exclusions · 31 December 2026
 
 [Aggregate bounds following 9265321](real/bounds.csv). Holding models and thresholds fixed, dropping up to two evaluation movies leaves adaptive 4.50 to 5.50 micro-F1 points behind centralized training and ahead of each single-input model. The limits cannot settle the uniform and fixed comparisons. At the 0.95 screening cutoff all five directions are unresolved. No refitting or removal. [Method and limitations](real/SCREEN.md)
+
+## Pooled preprocessing plan · 31 December 2026
+
+[Fixed synthetic test](real/PROJECTION.md) separates the effect of changing validation or evaluation features from the effect of replacing one fitting example on the projected inputs of other clients. All 11 split layouts and both input widths are included. No movie data or labels are used.

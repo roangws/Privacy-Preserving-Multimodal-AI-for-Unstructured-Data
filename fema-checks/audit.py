@@ -160,6 +160,7 @@ fema-checks/real/genre-summary.csv
 fema-checks/real/contrasts.csv
 fema-checks/real/resampled.csv
 fema-checks/real/PROTOCOL.md
+fema-checks/real/PROJECTION.md
 fema-checks/real/REPLICATION.md
 fema-checks/real/STRESS.md
 fema-checks/real/requirements.txt
