@@ -1,6 +1,12 @@
 # FEMA component checks
 
-These synthetic checks examine individual components independently of the earlier movie classification pilot. No original FEMA training records, private datasets, keys, model weights or manuscript files are included.
+These checks examine how to evaluate the full FEMA system and its components using synthetic inputs. No original FEMA training records, private datasets, keys, model weights or manuscript files are included.
+
+[Check history](LOG.md) · [CSV data](data/README.md) · [Offline audit](audit.py) · [SHA-256 file list](SHA256SUMS)
+
+## Full-system and allocation comparisons
+
+[Comparison checks](comparison/README.md) cover pairing, selection chronology, score gaps, retention and variation across folds.
 
 ## Scoring and source groups
 

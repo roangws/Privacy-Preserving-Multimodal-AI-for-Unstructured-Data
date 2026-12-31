@@ -1,0 +1,6 @@
+fixture,metric,reduced_numerator,reduced_denominator,fraction
+multilabel,exact_match,1,2,0.5
+multilabel,entry_agreement,3,4,0.75
+multilabel,micro_f1,8,11,0.7272727272727273
+single_label,top_one,5,7,0.7142857142857143
+single_label,mean_recall,1,2,0.5

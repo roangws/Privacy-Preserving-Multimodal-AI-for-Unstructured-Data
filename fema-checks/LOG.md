@@ -1,0 +1,16 @@
+# FEMA verification log
+
+All entries below concern synthetic tests or consistency checks. Times are Pacific on 31 December 2026. The component times mark commits. The comparison times mark local analysis stages subsequently added to Git. The [commit history](https://github.com/roangws/Privacy-Preserving-Multimodal-AI-for-Unstructured-Data/commits/main/fema-checks/) preserves changes to code and records.
+
+| Time | Check | Recorded outcome | Evidence |
+|---|---|---|---|
+| 09:19 | Encrypted addition | 72 sums within tolerance. All 12 paired uploads increased at each of two packing boundaries. | [Plan 051b40e](https://github.com/roangws/Privacy-Preserving-Multimodal-AI-for-Unstructured-Data/commit/051b40edbb8643a69aa61e5ea3f16f766009c1f2) · [Results 9ec2e1a](https://github.com/roangws/Privacy-Preserving-Multimodal-AI-for-Unstructured-Data/commit/9ec2e1a7890571e25eb353febe35fc4a68ef003f) · [Rows](data/aggregation.csv) |
+| 09:39 | Gaussian accounting | 15 comparisons with hand calculations. All 69 invalid traces rejected. An omitted query reduced the cost at every tested order. | [Plan f8a789d](https://github.com/roangws/Privacy-Preserving-Multimodal-AI-for-Unstructured-Data/commit/f8a789db2b22f92fb78d783efc766ffb718a535d) · [Results b7704ae](https://github.com/roangws/Privacy-Preserving-Multimodal-AI-for-Unstructured-Data/commit/b7704ae63db98fe81db97b90c07c14b1a7e31c5e) · [Rows](data/accounting.csv) |
+| 09:48 | Allocation comparison | 44 invalid inputs rejected. Checked fold pairing and selection timing, including across initializations. | [Checks](comparison/paired.py) |
+| 09:59 | Scores and source groups | 12 invalid scoring inputs and 10 invalid assignment cases rejected. Unique row IDs alone missed a source split. | [Plan eac85d2](https://github.com/roangws/Privacy-Preserving-Multimodal-AI-for-Unstructured-Data/commit/eac85d243914ec642da438d7267288f62eed59b7) · [Results e29fb9f](https://github.com/roangws/Privacy-Preserving-Multimodal-AI-for-Unstructured-Data/commit/e29fb9fdd693d0f293e94d6d3279ca8921de6f48) · [Rows](data/scores.csv) |
+| 10:09 | Full system versus centralized | 20 invalid inputs rejected. Checked the ratio of task means, signed gap, missing pairs, fold spread and zero denominators. | [Checks](comparison/primary.py) · [Test inventory](data/checks.csv) |
+| 10:12 | Repository audit | Four CSV views checked against saved diagnostics and software tests. File checksums cover all published FEMA checks and the main overview. | [Verification code](audit.py) · [Checksums](SHA256SUMS) |
+
+The accounting verifier initially used a version-specific Python option. Explicit length and finite-number checks replaced it before the recorded software package was committed. A repeat produced identical accounting diagnostics.
+
+**Limit.** The checks validate software behavior and the internal consistency of the supplied diagnostics. The full three-task training records remain unavailable. No original performance, privacy or runtime claim can be validated from the files here.

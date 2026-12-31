@@ -1,0 +1,136 @@
+"""Rebuild the public CSV views from saved diagnostics and in-memory tests."""
+import csv
+import hashlib
+import io
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+from verify import load, summarize
+
+ROOT = Path(__file__).resolve().parent
+DATA = ROOT / "data"
+
+
+def require(value, label):
+    if not value:
+        raise ValueError(label)
+
+
+def execute(folder, *args):
+    result = subprocess.run([sys.executable, "-B", *args], cwd=ROOT / folder,
+                            capture_output=True, text=True, timeout=30)
+    if result.returncode:
+        raise RuntimeError(result.stderr + result.stdout)
+    return (result.stdout + result.stderr).strip()
+
+
+def table(columns, rows):
+    stream = io.StringIO()
+    writer = csv.writer(stream, lineterminator="\n")
+    writer.writerow(columns.split())
+    writer.writerows(rows)
+    return stream.getvalue().encode("utf-8")
+
+
+def views():
+    records = load(ROOT / "measurements.jsonl")
+    require(summarize(records) == (ROOT / "RESULTS.md").read_text(), "Aggregation report mismatch")
+    require("Ran 6 tests" in execute(".", "-m", "unittest", "-q", "test_verify.py"),
+            "Unexpected aggregation test count")
+    require("PASS" in execute("accounting", "verify.py"), "Accounting verification")
+    require("PASS" in execute("evaluation", "run.py", "--verify"), "Scoring verification")
+    primary = execute("comparison", "primary.py", "--test")
+    paired = execute("comparison", "paired.py", "--test")
+    require("20 rejections" in primary and "44 rejection checks" in paired, "Comparison checks")
+    print(primary)
+    print(paired)
+    metrics = json.loads((ROOT / "evaluation/diagnostics.json").read_text())
+    account = json.loads((ROOT / "accounting/diagnostics.json").read_text())
+    fields = "seed length blocks input_bytes upload_bytes reply_bytes clear_sum_ns coordinator_ns encrypted_path_ns max_abs relative_l2"
+    exports = {"aggregation.csv": table(fields, ([r[k] for k in fields.split()] for r in records[1:]))}
+    curves = []
+    for name, result in account["curves"].items():
+        for order, full, partial in zip(account["orders"], result["complete"], result["omission_control"]):
+            curves.append([name, order, full, partial, full - partial])
+    exports["accounting.csv"] = table("schedule order complete_bound omitted_query_bound difference", curves)
+    scores = []
+    for task, keys in [("multilabel", ["exact_match", "entry_agreement", "micro_f1"]),
+                       ("single_label", ["top_one", "mean_recall"])]:
+        for metric in keys:
+            numerator, denominator = map(int, metrics[task][metric].split("/"))
+            scores.append([task, metric, numerator, denominator, numerator / denominator])
+    exports["scores.csv"] = table("fixture metric reduced_numerator reduced_denominator fraction", scores)
+    rejected = sum(r["invalid_traces_rejected"] for r in account["curves"].values())
+    exports["checks.csv"] = table("scope check count unit result source", [
+        ["synthetic", "primary_comparison", 20, "invalid inputs rejected", "pass", "comparison/primary.py"],
+        ["synthetic", "allocation_comparison", 44, "invalid inputs rejected", "pass", "comparison/paired.py"],
+        ["synthetic", "scoring", metrics["invalid_score_inputs_rejected"], "invalid inputs rejected", "pass", "evaluation/diagnostics.json"],
+        ["synthetic", "partition", metrics["invalid_assignments_rejected"], "invalid inputs rejected", "pass", "evaluation/diagnostics.json"],
+        ["synthetic", "release_accounting", len(curves), "schedule-order combinations", "pass", "accounting/diagnostics.json"],
+        ["synthetic", "release_validation", rejected, "invalid traces rejected", "pass", "accounting/diagnostics.json"],
+        ["synthetic", "encrypted_addition", len(records)-1, "measured sums within tolerance", "pass", "measurements.jsonl"],
+        ["synthetic", "addition_verifier", 6, "unit tests", "pass", "test_verify.py"],
+    ])
+    return exports
+
+
+def manifest():
+    # Ignore any local reruns or data outside the reviewed set.
+    included = """
+README.md
+fema-checks/LOG.md
+fema-checks/PROTOCOL.md
+fema-checks/README.md
+fema-checks/RESULTS.md
+fema-checks/accounting/PROTOCOL.md
+fema-checks/accounting/README.md
+fema-checks/accounting/check.py
+fema-checks/accounting/diagnostics.json
+fema-checks/accounting/requirements.txt
+fema-checks/accounting/verify.py
+fema-checks/aggregate.py
+fema-checks/audit.py
+fema-checks/comparison/README.md
+fema-checks/comparison/paired.py
+fema-checks/comparison/primary.py
+fema-checks/data/README.md
+fema-checks/data/accounting.csv
+fema-checks/data/aggregation.csv
+fema-checks/data/checks.csv
+fema-checks/data/scores.csv
+fema-checks/evaluation/PROTOCOL.md
+fema-checks/evaluation/README.md
+fema-checks/evaluation/checks.py
+fema-checks/evaluation/diagnostics.json
+fema-checks/evaluation/run.py
+fema-checks/measurements.jsonl
+fema-checks/requirements.txt
+fema-checks/test_verify.py
+fema-checks/verify.py
+""".split()
+    files = [ROOT.parent / name for name in included]
+    lines = []
+    for path in sorted(files):
+        require(not path.is_symlink(), "Symlinks are excluded")
+        name = path.relative_to(ROOT.parent).as_posix()
+        lines.append(hashlib.sha256(path.read_bytes()).hexdigest() + "  " + name + "\n")
+    return "".join(lines).encode("utf-8")
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] not in ([], ["--export"]):
+        sys.exit("Use no arguments to verify or --export to rebuild the four views and checksums")
+    write = bool(sys.argv[1:])
+    checksum = ROOT / "SHA256SUMS"
+    if not write:
+        require(manifest() == checksum.read_bytes(), "Manifest or file mismatch")
+    for name, payload in views().items():
+        path = DATA / name
+        if write:
+            path.write_bytes(payload)
+        require(path.read_bytes() == payload, "Inconsistent export " + name)
+    if write:
+        checksum.write_bytes(manifest())
+    print("PASS aggregation, saved accounting curves, scoring, source groups, comparisons and CSV views")
