@@ -1,6 +1,6 @@
 # FEMA verification log
 
-All entries below concern synthetic tests or consistency checks. Times are Pacific on 31 December 2026. The first three component studies use commit times. The integration entry uses the completion time. The comparison times mark local analysis stages subsequently added to Git. The [commit history](https://github.com/roangws/Privacy-Preserving-Multimodal-AI-for-Unstructured-Data/commits/main/fema-checks/) preserves changes to code and records.
+The first table covers synthetic tests or consistency checks. Times are Pacific on 31 December 2026. The first three component studies use commit times. The integration entry uses the completion time. The comparison times mark local analysis stages subsequently added to Git. The [commit history](https://github.com/roangws/Privacy-Preserving-Multimodal-AI-for-Unstructured-Data/commits/main/fema-checks/) preserves changes to code and records.
 
 | Time | Check | Recorded outcome | Evidence |
 |---|---|---|---|
@@ -15,3 +15,7 @@ All entries below concern synthetic tests or consistency checks. Times are Pacif
 The accounting verifier initially used a version-specific Python option. Explicit length and finite-number checks replaced it before the recorded software package was committed. A repeat produced identical accounting diagnostics.
 
 **Limit.** The checks validate software behavior and the internal consistency of the supplied diagnostics. The full three-task training records remain unavailable. No original performance, privacy or runtime claim can be validated from the files here.
+
+## 10:35 Pacific · Real-feature study planned
+
+[Fixed protocol](real/PROTOCOL.md). The cached plot features, poster features, labels and identifier arrays matched their prior integrity hashes. This new feasibility study is restricted to a subset of the training partition. Its measurements will be kept separate from the synthetic software tests and any historical claims.
