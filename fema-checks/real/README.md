@@ -28,6 +28,8 @@ Yes, under this local simulation. Encrypted training finished on two disjoint sa
 | Median paired encrypted / clear fit time | 10.22× | 5.89× |
 | Median encrypted / clear seconds per fit | 0.810 / 0.080 | 1.036 / 0.177 |
 
+[What explains the gap?](REPLAY.md) A seven-condition replay placed the loss at the noise and threshold-selection step. Clipping never activated. Adaptive F1 was lower than centralized F1 for 22 of 23 genres. The replay reused the 10,000 movies.
+
 ## Interpretation
 
 Scores use a 0–100 scale. Micro-F1 counts decisions across genres together. Macro-F1 gives all 23 genres equal weight. Exact match requires the whole genre set to be correct. Retention is a ratio of mean micro-F1 scores. A 91% ratio therefore does not mean 91% accuracy. Gaps use unrounded values. We averaged seeds within fold and then the five folds equally. Fold SD is descriptive. Overlapping fit sets and repeated evaluation items across seeds preclude treating fits as independent observations.

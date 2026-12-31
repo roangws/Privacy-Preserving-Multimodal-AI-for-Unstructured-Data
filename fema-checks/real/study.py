@@ -175,12 +175,12 @@ def encrypt(messages, ctx, key, conn):
     return update, sum(map(len, packets)), len(blob)
 
 
-def fit(base, arm, train, seed, fold, server, deadline):
+def fit(base, arm, train, seed, fold, server, deadline, diagnostics=None):
     model = copy.deepcopy(base)
     batches, weights = clients(train, arm)
     rng = torch.Generator().manual_seed(700000 + 100 * fold + seed)
     optimizer = torch.optim.Adam(model.parameters(), lr=0.02)
-    encrypted = arm not in ("centralized", "adaptive_clear")
+    encrypted = arm not in ("centralized", "adaptive_clear", "split", "clipped")
     upload = reply = 0
     worst = 0.0
     share = 0.6 if arm == "fixed" else 0.5
@@ -202,9 +202,19 @@ def fit(base, arm, train, seed, fold, server, deadline):
             grads = torch.stack([gradient(model, b) for b in batches])
             noise = torch.randn(grads.shape, generator=rng)
             blocks = []
-            for g, z, w in zip(grads.split(SIZES, 1), noise.split(SIZES, 1), (share, 1-share, 0.5)):
+            if diagnostics is not None:
+                diagnostics["shares"].append(share)
+            parts = zip(grads.split(SIZES, 1), noise.split(SIZES, 1), (share, 1-share, 0.5))
+            for j, (g, z, w) in enumerate(parts):
+                if diagnostics is not None:
+                    diagnostics["over"][j] += int((g.norm(dim=1) > 0.25).sum())
                 bounded = g * (0.25 / g.norm(dim=1, keepdim=True).clamp_min(0.25))
-                blocks.append(bounded + 0.002 * math.sqrt(0.5 / w) * z)
+                if arm == "split":
+                    blocks.append(g)
+                elif arm == "clipped":
+                    blocks.append(bounded)
+                else:
+                    blocks.append(bounded + 0.002 * math.sqrt(0.5 / w) * z)
             messages = torch.cat(blocks, dim=1) * weights[:, None]
             require(torch.isfinite(messages).all().item(), "nonfinite gradient")
             update = messages.sum(0)
@@ -214,7 +224,7 @@ def fit(base, arm, train, seed, fold, server, deadline):
                 reply += down
                 worst = max(worst, (decoded - update).abs().max().item())
                 update = decoded
-            if arm not in ("uniform", "fixed"):
+            if arm not in ("uniform", "fixed", "split", "clipped"):
                 a, b, _ = (v.norm().item() for v in update.split(SIZES))
                 share = 0.5 + 0.15 * (a - b) / (a + b + 1e-12)
         optimizer.zero_grad(set_to_none=True)
@@ -314,7 +324,7 @@ def fold_run(study, data, info, fold, server, output, deadline):
           "tolerance flags", sum(row["sum_error"] >= 1e-5 for row in rows), flush=True)
 
 
-def main():
+def main(runner=fold_run):
     deadline = time.monotonic()+235
     p = argparse.ArgumentParser()
     p.add_argument("study", choices=SEEDS)
@@ -340,7 +350,7 @@ def main():
     try:
         require(receive(parent) == "ready", "worker unavailable")
         for fold in args.folds:
-            fold_run(args.study, data, info, fold-1, (ctx, key, parent), args.destination, deadline)
+            runner(args.study, data, info, fold-1, (ctx, key, parent), args.destination, deadline)
         parent.send(None)
         proc.join(5)
         require(proc.exitcode == 0, "coordinator failure")

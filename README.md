@@ -21,6 +21,8 @@ These are new internal checks on frozen features with simulated clients and repr
 | Release accounting | Three public schedules agreed with hand calculations at five orders. Omitting a release reduced every bound. | [15 comparisons](fema-checks/data/accounting.csv) · [Protocol](fema-checks/accounting/PROTOCOL.md) |
 | Encrypted aggregation | All 72 sums met the specified tolerance. Crossing a packing boundary increased upload size. | [72 measurements](fema-checks/data/aggregation.csv) · [Summary](fema-checks/RESULTS.md) |
 
+[What explains the gap?](fema-checks/real/REPLAY.md) A seven-condition replay placed the loss at the noise and threshold-selection step. Clipping never activated. Adaptive F1 was lower than centralized F1 for 22 of 23 genres. The replay reused the 10,000 movies.
+
 ## Full evaluation still needed
 
 FEMA combines modality-specific encoders, cross-modal attention, adaptive noise and encrypted aggregation. Compare each task against a matched centralized model using identical evaluation units and a fixed scoring rule. Assess privacy and resource cost separately.

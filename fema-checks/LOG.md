@@ -39,3 +39,7 @@ These new estimates address a compact implementation on internal training splits
 ## Exploratory attribution plan
 
 After observing the two samples, we specified [seven matched arms, per-genre checks and 5,000 paired movie resamples](real/ATTRIBUTION.md). The original results remain frozen.
+
+## Seven-condition replay · 31 December 2026
+
+[Exploratory results](real/REPLAY.md) after plan cd2e3e4. Across 175 fits the gap appeared at the noise and validation-threshold step (−4.82583 points). No gradient block crossed the clip bound. Encryption changed mean micro-F1 by −0.00035 points. Adaptive trailed centralized on 22 genre columns and tied at zero on one. Five of 125 previously measured micro-F1 scores changed slightly on replay. Aggregate checks include 4,025 per-genre rows and 5,000 paired resamples. [Contrasts and conditional percentiles](real/contrasts.csv)

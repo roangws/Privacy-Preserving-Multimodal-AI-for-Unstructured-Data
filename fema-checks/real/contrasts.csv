@@ -1,0 +1,8 @@
+left,right,micro_gap,conditional_p025,conditional_p975
+split,centralized,0.00000000,0.00000000,0.00000000
+clipped,split,0.00000000,0.00000000,0.00000000
+adaptive_clear,clipped,-4.82583043,-5.08249754,-4.58102110
+adaptive,adaptive_clear,-0.00034681,-0.00173605,0.00069928
+adaptive,centralized,-4.82617724,-5.08302366,-4.58066409
+adaptive,uniform,0.00123575,-0.00658959,0.00890442
+adaptive,fixed,-0.18723468,-0.24356317,-0.13067765

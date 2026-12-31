@@ -49,6 +49,9 @@ def views():
     real = execute("real", "report.py")
     require("small " in real and "large " in real, "Both real samples required")
     print("PASS real-feature summaries for both samples")
+    replay = execute("real", "audit_replay.py")
+    require("PASS 175 fits" in replay, "Replay audit")
+    print(replay)
     primary = execute("comparison", "primary.py", "--test")
     paired = execute("comparison", "paired.py", "--test")
     require("20 rejections" in primary and "44 rejection checks" in paired, "Comparison checks")
@@ -123,6 +126,14 @@ fema-checks/integration/test_verify.py
 fema-checks/integration/verify_integration.py
 fema-checks/measurements.jsonl
 fema-checks/real/ATTRIBUTION.md
+fema-checks/real/REPLAY.md
+fema-checks/real/audit_replay.py
+fema-checks/real/attribution.py
+fema-checks/real/replay.csv
+fema-checks/real/genres.csv
+fema-checks/real/genre-summary.csv
+fema-checks/real/contrasts.csv
+fema-checks/real/resampled.csv
 fema-checks/real/PROTOCOL.md
 fema-checks/real/REPLICATION.md
 fema-checks/real/STRESS.md
