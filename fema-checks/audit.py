@@ -64,6 +64,9 @@ def views():
     projection = execute("real", "audit_projection.py")
     require("PASS 22 synthetic projections" in projection, "Synthetic preprocessing controls")
     print(projection)
+    selection = execute("real", "audit_selection.py")
+    require("PASS 3625 synthetic selections and 32625 candidate scores" in selection, "Threshold audit")
+    print(selection)
     primary = execute("comparison", "primary.py", "--test")
     paired = execute("comparison", "paired.py", "--test")
     require("20 rejections" in primary and "44 rejection checks" in paired, "Comparison checks")
@@ -165,6 +168,10 @@ fema-checks/real/resampled.csv
 fema-checks/real/PROTOCOL.md
 fema-checks/real/PROJECTION.md
 fema-checks/real/SELECTION.md
+fema-checks/real/SELECTION-RESULTS.md
+fema-checks/real/selection.py
+fema-checks/real/selection.csv
+fema-checks/real/audit_selection.py
 fema-checks/real/OBSERVERS.md
 fema-checks/real/projection.py
 fema-checks/real/projection.csv

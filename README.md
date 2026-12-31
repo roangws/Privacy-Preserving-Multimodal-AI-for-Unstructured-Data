@@ -18,6 +18,7 @@ These are new internal checks on frozen features with simulated clients and repr
 
 | Check | What was verified | Inspect the data |
 |---|---|---|
+| Threshold selection | Across 725 paired synthetic checks, only the validation label change moved the chosen thresholds. All ties favored the larger threshold. | [Scoring order and controls](fema-checks/real/SELECTION-RESULTS.md) · [Data](fema-checks/real/selection.csv) |
 | Pooled preprocessing | In 22 synthetic cases, changing validation or evaluation inputs left fitting coordinates unchanged. Replacing one fitting row affected all nine other clients after refitting. | [Observer roles and limits](fema-checks/real/OBSERVERS.md) · [Data](fema-checks/real/projection.csv) |
 | Multi-round integration | 144 synthetic rounds across 24 paired trajectories. No decision differences between encrypted and clear updates. | [Round data](fema-checks/integration/rounds.csv) · [Controls and limits](fema-checks/integration/README.md) |
 | Full FEMA versus centralized | Pairing, test chronology, percentage-point gap and retention. All 20 invalid cases were rejected. | [Test log](fema-checks/data/checks.csv) · [Calculation](fema-checks/comparison/README.md) |

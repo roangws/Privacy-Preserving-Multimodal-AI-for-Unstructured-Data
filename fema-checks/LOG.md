@@ -77,3 +77,9 @@ The [next aggregate-only sensitivity plan](real/BOUNDS.md) asks which contrast d
 ## Selection chronology plan · 31 December 2026
 
 [Fixed synthetic cases](real/SELECTION.md) check validation-only threshold selection, both kinds of ties, evaluation score changes and the order of scoring in each fold or worker block. No new evaluation on real movies.
+
+## Validation labels and scoring order · 31 December 2026
+
+[Results following 4abf8c2](real/SELECTION-RESULTS.md). All 3,625 synthetic choices and 32,625 candidate scores agreed with exact fraction calculations. Changing only evaluation labels left 725 paired selections unchanged. Changing validation labels moved all 725. Both tie cases selected the largest maximizing candidate. Within each fold or worker block, all validation calls preceded scoring. The test does not verify historical runs or ordering across workers. [Diagnostics](real/selection.csv)
+
+A second guarded run reproduced the 100 aggregate rows byte for byte.

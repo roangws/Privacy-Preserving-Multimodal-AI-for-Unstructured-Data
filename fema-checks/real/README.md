@@ -36,6 +36,8 @@ Yes, under this local simulation. Encrypted training finished on two disjoint sa
 
 [Who sees what](OBSERVERS.md) documents the local driver, addition process, public outputs and synthetic cross-client preprocessing checks.
 
+[Threshold selection checks](SELECTION-RESULTS.md) exercise the original driver loops with synthetic logits, row tags and an independent score calculation.
+
 ## Interpretation
 
 Scores use a 0–100 scale. Micro-F1 counts decisions across genres together. Macro-F1 gives all 23 genres equal weight. Exact match requires the whole genre set to be correct. Retention is a ratio of mean micro-F1 scores. A 91% ratio therefore does not mean 91% accuracy. Gaps use unrounded values. We averaged seeds within fold and then the five folds equally. Fold SD is descriptive. Overlapping fit sets and repeated evaluation items across seeds preclude treating fits as independent observations.
