@@ -95,3 +95,7 @@ A second guarded run reproduced the 100 aggregate rows byte for byte.
 ## Paired stability analysis plan · 31 December 2026
 
 [Fixed analysis plan](real/STABILITY.md). Use the three published compact fit grids to measure the influence of deleting folds or initializations, changing score aggregation and excluding shared noise streams. The existing results are known. This is a post hoc sensitivity check with no new data or training.
+
+## Paired sensitivity results · 31 December 2026
+
+[Analysis following 848a92d](real/STABILITY.md) · [Twelve contrasts](real/stability.csv). Adaptive trailed centralized training in every paired comparison. On 10,000 movies the mean deficit was 4.83 points, 4.85 after removing the eight pairs sharing noise generator seeds with the smaller sample and 5.02 after removing both affected initializations across all folds. The tiny adaptive versus uniform difference changed sign under individual omissions on both larger and reserved comparisons. On reserved movies the two-input gains persisted under every single-seed omission. The analysis reused fixed aggregate counts. Deletion ranges cannot establish confidence limits, causal noise effects, equal privacy or independent replication.

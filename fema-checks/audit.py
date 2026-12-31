@@ -71,6 +71,10 @@ def views():
     require("725 fits, 9120 recorded steps, 1800 inferred steps, 14 rejections" in ledger,
             "Fit reconciliation")
     print(ledger)
+    stability = execute("real", "stability.py")
+    require("12 paired contrasts, 8 overlapping streams, 11 rejections" in stability,
+            "Paired sensitivity")
+    print(stability)
     primary = execute("comparison", "primary.py", "--test")
     paired = execute("comparison", "paired.py", "--test")
     require("20 rejections" in primary and "44 rejection checks" in paired, "Comparison checks")
@@ -173,6 +177,8 @@ fema-checks/real/PROTOCOL.md
 fema-checks/real/PROJECTION.md
 fema-checks/real/RECONCILIATION.md
 fema-checks/real/STABILITY.md
+fema-checks/real/stability.csv
+fema-checks/real/stability.py
 fema-checks/real/reconcile.py
 fema-checks/real/reconciliation.csv
 fema-checks/real/SELECTION.md

@@ -12,3 +12,42 @@ Use [small](small.csv), [large](large.csv) and [reserved](fresh.csv) aggregate f
 4. Require row-order invariance and arithmetic controls with known answers. Reject missing, duplicate or mismatched pairs, invalid counts and unsupported grid changes. Check that common initialization labels are omitted together across folds. Use exact fractions for signs and means. Report differences in micro-F1 points, with no significance tests, inferred confidence intervals or pooling across studies.
 
 Use Python 3.12, standard library only, on one CPU for at most 30 seconds per execution. Stop by 13:40 Pacific on 31 December 2026, or sooner if storage drops below 4 GiB, thermal or memory warnings appear, AC is lost, the guard fails, or an invariant fails. Diagnose errors separately. Publish only reviewed code, aggregate summaries and limitations.
+
+## Results
+
+[All twelve contrasts](stability.csv) · [Verification code](stability.py)
+
+Each number below is adaptive minus the named comparator in micro-F1 points. Each range is the smallest and largest mean after omitting one whole fold or one initialization. A seed omission removes that initialization across every fold. The reserved evaluation has one split. The ranges describe sensitivity to particular observations in the training schedule. They are not confidence intervals.
+
+| Movies | Comparator | Full mean | Omit a fold | Omit a seed |
+|---|---|---:|---:|---:|
+| 3,000 | Centralized | −3.3039 | −3.4679 to −3.1786 | −3.8763 to −2.7315 |
+| 3,000 | Uniform | +0.1710 | +0.0945 to +0.2249 | +0.0265 to +0.3156 |
+| 3,000 | Fixed 60/40 | −0.2743 | −0.4112 to −0.1709 | −0.4566 to −0.0921 |
+| 10,000 | Centralized | −4.8253 | −4.9118 to −4.7451 | −5.0833 to −4.7089 |
+| 10,000 | Uniform | +0.0021 | −0.0009 to +0.0039 | −0.0007 to +0.0034 |
+| 10,000 | Fixed 60/40 | −0.1864 | −0.2278 to −0.1311 | −0.2116 to −0.1453 |
+| 2,519 reserved | Centralized | −4.9774 | — | −5.0507 to −4.9246 |
+| 2,519 reserved | Uniform | −0.0059 | — | −0.0085 to +0.0015 |
+| 2,519 reserved | Fixed 60/40 | −0.1323 | — | −0.1416 to −0.1215 |
+| 2,519 reserved | Fixed 40/60 | +0.1543 | — | +0.1451 to +0.1712 |
+| 2,519 reserved | Plot only | +1.8175 | — | +1.7511 to +1.8659 |
+| 2,519 reserved | Poster only | +6.1884 | — | +6.1214 to +6.2679 |
+
+The centralized comparison favored centralized training in every paired fit, including all 10 small, 25 large and 20 reserved comparisons. These pairs share movies or training data. They cannot be treated as independent experiments. Pooling evaluation counts over folds within each initialization gave gaps of −3.2970 and −4.8219 for the two rotating samples.
+
+The adaptive advantage over uniform in the smaller sample remained positive in all single omissions. In the larger sample deleting one fold or one initialization could reverse its sign. The reserved comparison also changed sign under individual seed omissions. The 60/40 fixed allocation retained a higher mean than adaptive in every deletion analysis. Reversing the fixed allocation on the reserved set reversed that ordering. These checks provide no matched privacy budget or basis for choosing a deployment policy.
+
+### Shared noise generator seeds
+
+The schedule assigns a noise generator seed of 700000 + 100 × zero-based fold + initialization. Initializations 8911 and 8912 in small folds 2–5 share eight generator seeds with 9011 and 9012 in large folds 1–4, using one-based fold names. No such overlap involves the reserved comparison. This checks the schedule, without inspecting random draws.
+
+| Larger sample | Fit pairs per contrast | Adaptive − centralized | Adaptive − uniform | Adaptive − fixed 60/40 |
+|---|---:|---:|---:|---:|
+| All | 25 | −4.8253 | +0.0021 | −0.1864 |
+| Exclude eight affected pairs | 17 | −4.8471 | +0.0046 | −0.1900 |
+| Exclude both affected initializations from all folds | 15 | −5.0231 | +0.0053 | −0.1894 |
+
+The first exclusion retains three pairs in each of the first four folds and five in the last. Each fold still receives one fifth of the weight. Only two pairs in a single fold would survive the same exclusion in the smaller sample. No five-fold result is defined there. Blanks in the CSV indicate unavailable estimates. Changing the included initializations changes more than just the noise. The check cannot isolate the cost of reusing random streams.
+
+Run `python3 fema-checks/real/stability.py` with Python 3.12 from the repository root to verify the CSV. The calculation uses only published aggregate counts, score summaries and the documented seed schedule. It checks reversed row order, five known arithmetic cases and eleven malformed grids. It never loads movies, embeddings or individual predictions.
