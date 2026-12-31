@@ -99,3 +99,7 @@ A second guarded run reproduced the 100 aggregate rows byte for byte.
 ## Paired sensitivity results · 31 December 2026
 
 [Analysis following 848a92d](real/STABILITY.md) · [Twelve contrasts](real/stability.csv). Adaptive trailed centralized training in every paired comparison. On 10,000 movies the mean deficit was 4.83 points, 4.85 after removing the eight pairs sharing noise generator seeds with the smaller sample and 5.02 after removing both affected initializations across all folds. The tiny adaptive versus uniform difference changed sign under individual omissions on both larger and reserved comparisons. On reserved movies the two-input gains persisted under every single-seed omission. The analysis reused fixed aggregate counts. Deletion ranges cannot establish confidence limits, causal noise effects, equal privacy or independent replication.
+
+## Fixed-work training time plan · 31 December 2026
+
+[Counterbalanced timing plan](real/TIMING.md). Cross two synthetic fitting sizes with one or five concurrent fitting workers using the same training code, inputs and starting models for matched encrypted and clear comparisons. This tests the local measurement procedure only.

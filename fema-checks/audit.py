@@ -177,6 +177,7 @@ fema-checks/real/PROTOCOL.md
 fema-checks/real/PROJECTION.md
 fema-checks/real/RECONCILIATION.md
 fema-checks/real/STABILITY.md
+fema-checks/real/TIMING.md
 fema-checks/real/stability.csv
 fema-checks/real/stability.py
 fema-checks/real/reconcile.py
