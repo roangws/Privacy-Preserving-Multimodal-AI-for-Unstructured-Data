@@ -91,3 +91,7 @@ A second guarded run reproduced the 100 aggregate rows byte for byte.
 ## Fit and cost reconciliation · 31 December 2026
 
 [Audit following c461141](real/RECONCILIATION.md). Recomputed micro-F1 from aggregate counts for all 725 fit records. All paired contrasts checked against the summaries agreed at published precision. The 10,920 encrypted steps include 9,120 reported in fit counters and 1,800 inferred from 75 completed encrypted replay fits. The 5.89 large-sample timing ratio is a median of paired ratios. Traffic is a median of per-fit averages. All 14 altered inputs were rejected. [Four-grid totals](real/reconciliation.csv)
+
+## Paired stability analysis plan · 31 December 2026
+
+[Fixed analysis plan](real/STABILITY.md). Use the three published compact fit grids to measure the influence of deleting folds or initializations, changing score aggregation and excluding shared noise streams. The existing results are known. This is a post hoc sensitivity check with no new data or training.

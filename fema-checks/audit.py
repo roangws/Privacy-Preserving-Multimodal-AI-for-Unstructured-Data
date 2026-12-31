@@ -172,6 +172,7 @@ fema-checks/real/resampled.csv
 fema-checks/real/PROTOCOL.md
 fema-checks/real/PROJECTION.md
 fema-checks/real/RECONCILIATION.md
+fema-checks/real/STABILITY.md
 fema-checks/real/reconcile.py
 fema-checks/real/reconciliation.csv
 fema-checks/real/SELECTION.md
