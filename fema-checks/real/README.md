@@ -42,6 +42,8 @@ Yes, under this local simulation. Encrypted training finished on two disjoint sa
 
 [Paired sensitivity](STABILITY.md) · [All twelve contrasts](stability.csv). The gap to centralized training persisted after excluding shared noise streams. Omitting a single initialization could reverse the adaptive versus uniform ordering on the larger and reserved samples.
 
+[Synthetic timing control](TIMING.md) · [Four workloads](timing-summary.csv). At a fixed number of workers, increasing fitting rows reduced the encrypted-to-clear ratio. These synthetic pairs are excluded from the movie fit totals.
+
 ## Interpretation
 
 Scores use a 0–100 scale. Micro-F1 counts decisions across genres together. Macro-F1 gives all 23 genres equal weight. Exact match requires the whole genre set to be correct. Retention is a ratio of mean micro-F1 scores. A 91% ratio therefore does not mean 91% accuracy. Gaps use unrounded values. We averaged seeds within fold and then the five folds equally. Fold SD is descriptive. Overlapping fit sets and repeated evaluation items across seeds preclude treating fits as independent observations.

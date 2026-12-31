@@ -75,6 +75,10 @@ def views():
     require("12 paired contrasts, 8 overlapping streams, 11 rejections" in stability,
             "Paired sensitivity")
     print(stability)
+    timing = execute("real", "audit_timing.py")
+    require("80 synthetic timing pairs, 4 crossed conditions, 15 rejections" in timing,
+            "Fixed-work timing")
+    print(timing)
     primary = execute("comparison", "primary.py", "--test")
     paired = execute("comparison", "paired.py", "--test")
     require("20 rejections" in primary and "44 rejection checks" in paired, "Comparison checks")
@@ -178,6 +182,10 @@ fema-checks/real/PROJECTION.md
 fema-checks/real/RECONCILIATION.md
 fema-checks/real/STABILITY.md
 fema-checks/real/TIMING.md
+fema-checks/real/timing.py
+fema-checks/real/audit_timing.py
+fema-checks/real/timing.csv
+fema-checks/real/timing-summary.csv
 fema-checks/real/stability.csv
 fema-checks/real/stability.py
 fema-checks/real/reconcile.py
