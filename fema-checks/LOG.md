@@ -129,3 +129,7 @@ A [separate artificial-session plan](sound/README.md#iemocap-engineering-check-p
 ## New per-record comparison · 31 December 2026
 
 [Plan 77a8062 and results](rebuild/README.md). Completed 180 fits. The stricter matched single-fit bound gave 37.76 micro-F1 on movies and 3.24% accuracy on sound for encrypted adaptive training, below 53.61 and 51.41% centralized. Loss-based membership AUC moved toward 50% on both tasks. The independent accountant checked 10,080 Gaussian blocks. Results concern fixed fitting slots and ideal arithmetic, without protection for the whole experiment or its operator. The [exploratory follow-up](rebuild/START.md) will compare private updates with a separate calibration model.
+
+## Separating initialization from private updates · 31 December 2026
+
+[Follow-up to 0688266](rebuild/START.md). Across 100 comparisons with calibration-only controls, encrypted adaptive updates added 0.350 movie points and 0.009 sound points. Movie gains held across five seeds. Only two of five sound fold means improved. Calibration inputs and labels are outside the single-fit bound. The accountant matched all 720 additional block events. This is exploratory evidence on reused internal examples.

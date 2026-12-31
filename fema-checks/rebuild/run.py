@@ -109,17 +109,21 @@ def sanity():
     require(abs(float(test.mean())) < .02 and abs(float(test.std())-1) < .02, "Gaussian check")
 
 
-def train(base, data, arm, server, deadline):
+def train(base, data, arm, server, deadline, *, fine_tune=False):
     model = copy.deepcopy(base)
-    opt = torch.optim.Adam(model.parameters(), lr=.02)
+    opt = torch.optim.Adam(model.parameters(), lr=.002 if fine_tune else .02)
     m = 4 if arm.endswith("4") else 10 if arm.endswith("10") else 0
+    steps = 4 if fine_tune else STEPS
+    if fine_tune:
+        require(arm in ("central", "pooled10", "uniform10", "adaptive10"), "fine-tune plan")
+        m *= math.sqrt(steps / STEPS)
     clients = 1 if arm in ("central", "pooled10") else 10
     share = .60 if arm == "fixed10" else .50
     packed = arm in ARMS[4:]
     error = upload = reply = 0
     events = []
     n = len(data[0])
-    for step in range(1, STEPS+1):
+    for step in range(1, steps+1):
         require(time.monotonic() < deadline, "worker deadline")
         if arm == "central":
             grad = torch.autograd.grad(losses(model(*data[:2]), data[2]).mean(), tuple(model.parameters()))
@@ -151,8 +155,8 @@ def train(base, data, arm, server, deadline):
         for p, g in zip(model.parameters(), update.split([p.numel() for p in model.parameters()]), strict=True):
             p.grad = g.view_as(p)
         opt.step()
-    return model.eval(), dict(multiplier=m, steps=STEPS, clients=clients,
-                              encrypted_steps=STEPS if packed else 0, upload=upload, reply=reply,
+    return model.eval(), dict(multiplier=m, steps=steps, clients=clients,
+                              encrypted_steps=steps if packed else 0, upload=upload, reply=reply,
                               max_error=error), events
 
 
@@ -192,13 +196,27 @@ def run(args, server, deadline):
         if args.task == "sound":
             base.head = nn.Linear(32, 223)
         check_derivatives(base, trainset)
-        for arm in ARMS:
-            model, info, events = train(base, trainset, arm, server, deadline)
+        active, validation = ARMS, cal
+        if args.warm:
+            init_set = cal
+            if args.task == "movie":
+                init_set = tuple(x[:1500] for x in cal)
+                validation = tuple(x[1500:] for x in cal)
+                require(len(validation[2]) == 500, "threshold sample")
+            base, _, _ = train(base, init_set, "central", server, deadline)
+            active = ("initial", "central", "pooled10", "uniform10", "adaptive10")
+        for arm in active:
+            if arm == "initial":
+                model, events = base, []
+                info = dict(multiplier=0, steps=0, clients=0, encrypted_steps=0, upload=0, reply=0,
+                            max_error=0)
+            else:
+                model, info, events = train(base, trainset, arm, server, deadline, fine_tune=args.warm)
             threshold = ""
             with torch.no_grad():
                 if args.task == "movie":
-                    score = model(*cal[:2]).sigmoid()
-                    _, threshold = max((st.scores(score >= j/100, cal[2])["micro"], j/100)
+                    score = model(*validation[:2]).sigmoid()
+                    _, threshold = max((st.scores(score >= j/100, validation[2])["micro"], j/100)
                                        for j in range(10, 51, 5))
             key = dict(task=args.task, fold=fold, seed=seed, arm=arm)
             for event in events:
@@ -239,6 +257,7 @@ def main():
     ap.add_argument("job", type=int, choices=range(1,6))
     ap.add_argument("out", type=Path)
     ap.add_argument("--cache", type=Path)
+    ap.add_argument("--warm", action="store_true", help="Use START.md design and a fresh output directory")
     args = ap.parse_args()
     require((torch.__version__.split("+")[0],np.__version__,ts.__version__) ==
             ("2.16.0","2.6.0","0.3.18"), "versions")

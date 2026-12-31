@@ -88,6 +88,9 @@ def views():
     rebuilt = execute("rebuild", "audit_rebuild.py")
     require("180 fits, 3360 Gaussian steps, 20 rejections" in rebuilt, "rebuild")
     print(rebuilt)
+    initialized = execute("rebuild", "audit_start.py")
+    require("100 calibration comparisons, 240 Gaussian steps, 5 rejections" in initialized, "initial model")
+    print(initialized)
     fixture = execute("sound", "iemocap_fixture.py")
     require("5 rotations, 12 rejections" in fixture, "Synthetic session checks")
     with (ROOT / 'sound/iemocap-checks.csv').open() as stream:
@@ -232,6 +235,10 @@ fema-checks/requirements.txt
 fema-checks/rebuild/PROTOCOL.md
 fema-checks/rebuild/README.md
 fema-checks/rebuild/START.md
+fema-checks/rebuild/audit_start.py
+fema-checks/rebuild/start-events.csv
+fema-checks/rebuild/start-fits.csv
+fema-checks/rebuild/start-summary.csv
 fema-checks/rebuild/audit_rebuild.py
 fema-checks/rebuild/events.csv
 fema-checks/rebuild/fits.csv

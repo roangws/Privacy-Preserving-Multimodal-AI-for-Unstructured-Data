@@ -10,6 +10,8 @@
 
 At a per-fit upper bound of 2.696 for epsilon with delta 0.000001, encrypted adaptive training scored 37.76 movie micro-F1 and 3.24% sound accuracy. Both fell below the matched centralized controls. The bound applies to one idealized fit with fixed calibration data. It excludes the operator, study-wide release and membership diagnostics. Earlier feasibility results below use a different mechanism.
 
+[Calibration-only controls](fema-checks/rebuild/START.md) showed that most performance came from initial training on separate, unprotected examples. Four encrypted adaptive updates added 0.35 movie points and 0.01 sound points on average. Only two of five sound fold means improved.
+
 ## Evidence for the article
 
 The repository supports separate compact MM-IMDb and VGGSound implementations and their controls. The [training code](fema-checks/real/study.py), [dependencies](fema-checks/real/requirements.txt) and [fixed design](fema-checks/real/PROTOCOL.md) define the new experiment. The tables below can be checked offline from aggregate counts. No redistribution of movies or participant records is implied.

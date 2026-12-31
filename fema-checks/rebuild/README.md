@@ -20,6 +20,8 @@ Bounds are rounded upward at delta 0.000001. Dashes denote no bound. The primary
 
 The analytical result concerns **one idealized training run** conditional on fixed eligibility, partitions and calibration data. The observer sees perturbed messages or their postprocessing. Neither the local operator, the unperturbed baselines, the empirical training-loss comparisons, finite precision nor the combined release of repeated fits is covered. The archive contains aggregate diagnostics rather than a protected data release. The previous protocols used different projections and clipping and have no retroactive guarantee. No original measurements were recovered.
 
+[Calibration-only controls](START.md) showed that most performance came from initial training on separate, unprotected examples. Four encrypted adaptive updates added 0.35 movie points and 0.01 sound points on average. Only two of five sound fold means improved.
+
 ## Verification
 
 In Python 3.12 run these commands from the repository root.
