@@ -141,3 +141,7 @@ A [separate artificial-session plan](sound/README.md#iemocap-engineering-check-p
 ## Fixed calibration and record replacement · 31 December 2026
 
 [New synthetic test](rebuild/PROJECTION.md). Sixty single-record substitutions left the other nine clients unchanged in the new fixed-calibration procedure. A calibration substitution affected all ten clients in each of six layouts. The largest measured block change for fitting substitutions was 0.41009 against the unchanged analytical bound of 0.5. Each sound source serves as calibration data in one rotation, so the per-fit bound cannot cover all rotations together. These artificial checks exercise code and supply no new task score.
+
+## Communication in the matched experiments · 31 December 2026
+
+[Payload audit](rebuild/PAYLOAD.md) reconciled all 280 records. In the 24-step encrypted adaptive comparison at the stricter bound, median combined uploads and one aggregate reply totaled 87.48 MB per movie fit and 262.46 MB per sound fit. Four-step fits used 14.58 and 43.74 MB. The fit counters cover 2,560 encrypted updates. These are serialized payloads in a local simulation. The schedule comparison gives no network latency, matched runtime or speedup estimate.

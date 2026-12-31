@@ -94,6 +94,9 @@ def views():
     ranks = execute("rebuild", "rank_pairs.py")
     require("38 rank and utility contrasts, 10 rejections" in ranks, "pairwise ranking")
     print(ranks)
+    payloads = execute("rebuild", "payload.py")
+    require("140 encrypted fits, 2560 steps, 40 schedule pairs, 7 rejections" in payloads, "payload directions")
+    print(payloads)
     with (ROOT/"rebuild/projection-check.csv").open(newline="") as stream:
         roles=list(csv.DictReader(stream))
     require(len(roles)==6, "replacement layouts")
@@ -250,6 +253,9 @@ fema-checks/real/large.json
 fema-checks/real/large-summary.csv
 fema-checks/requirements.txt
 fema-checks/rebuild/PROTOCOL.md
+fema-checks/rebuild/PAYLOAD.md
+fema-checks/rebuild/payload.py
+fema-checks/rebuild/payload.csv
 fema-checks/rebuild/PROJECTION.md
 fema-checks/rebuild/projection_check.py
 fema-checks/rebuild/projection-check.csv

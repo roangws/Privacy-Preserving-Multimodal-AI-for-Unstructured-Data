@@ -26,6 +26,8 @@ The analytical result concerns **one idealized training run** conditional on fix
 
 [Calibration and replacement checks](PROJECTION.md) show why the per-fit assumption matters. One artificial calibration change affected all ten clients in each layout. Across sound rotations, a source can occupy fitting, calibration and evaluation roles.
 
+[Measured communication](PAYLOAD.md) covers both schedules. At the stricter bound, the median 24-step encrypted adaptive fit used 87.48 MB of serialized payloads for movies and 262.46 MB for sound. Each includes ten client uploads and one reply per update. These counters do not measure network latency.
+
 ## Verification
 
 In Python 3.12 run these commands from the repository root.
