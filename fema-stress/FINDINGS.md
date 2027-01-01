@@ -9,3 +9,20 @@ Adaptive minus equal allocation was +0.75 movie micro-F1 points (95% t interval 
 The pooled movie comparison gained 6.27 points over independent equal-share noise under a different trust assumption. Calibration alone scored 52.35 on movies. Four additional adaptive updates added 0.10 points on average. No conclusion about overall superiority follows from this block. All remaining blocks follow the original plan without parameter changes.
 
 [All contrasts](results/summary.csv) · [Influence and input checks](results/influence.csv) · [Verification](REPLAY.md)
+
+## Cumulative checks through blocks 2 and 3
+
+Each line uses all completed initializations up to that point. The same five sound rotations contribute a single average per initialization. Intervals are the planned 95% paired t intervals, conditional on the existing evaluation records. They have no sequential stopping interpretation.
+
+| Initializations per task | Movie micro-F1 difference (points) | Sound accuracy difference (percentage points) |
+|---|---:|---:|
+| 20 | +0.38 (−0.14 to +0.90) | −0.06 (−0.34 to +0.22) |
+| 30 | +0.13 (−0.27 to +0.52) | −0.05 (−0.26 to +0.16) |
+
+After 30 initializations, adaptive allocation outscored equal allocation 14 times on movies and 12 times on sound. Both bootstrap intervals now include zero. The first ten movie runs overstated the average gain seen so far. Smoothing, label sorting and rotating omissions yielded no clear advantage for either allocation rule. Data-dependent sorting lies outside the fixed-slot accounting argument.
+
+The feature-free rule beat the adaptive model in all 30 movie comparisons. Shifting the first or second movie input reduced the model's mean score by 2.49 or 1.67 points, respectively. Predictions can depend on both inputs and still fall short of a fixed genre list. For sound, both shifts had estimated effects below 0.07 points and both intervals included zero.
+
+Replacing ten independent draws with one pooled draw improved the mean over equal allocation by 6.20 points on movies and 10.65 on sound, with a change in who must be trusted. Four adaptive updates above the calibration model added just 0.16 and 0.05 points, respectively. These gains are incremental. Calibration uses unprotected examples.
+
+The first three blocks cover 180 paired units, 1,980 model conditions and 31,680 encrypted steps. The largest absolute discrepancy remained below 5.71 × 10⁻⁸. Lower-loss ranking AUC changed by less than 0.01 percentage points on each task between adaptive and equal allocation. This single diagnostic does not establish protection against other observers.
