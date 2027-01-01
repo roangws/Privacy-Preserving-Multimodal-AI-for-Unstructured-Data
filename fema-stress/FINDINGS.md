@@ -12,6 +12,22 @@ Across 60 paired starts per task, the adaptive rule scored 37.80 versus 37.84 fo
 
 Adaptive allocation won 29 of 60 comparisons on movies and 30 of 60 on sound. The 60-start bootstrap intervals include zero. For sound the mean difference changes sign when some rotations are left out. We retained the original comparisons and used the full planned sample regardless of interim outcomes.
 
+## How far did allocation move?
+
+The adaptive rule could assign 35% to 65% of the two encoders’ combined weight to the first encoder (plot or audio). It stayed close to 50%. Across the 35 two-input fits in the original multiplier-10 comparison, neither encoder’s noise standard deviation departed from its equal-allocation value by more than 0.63%. This is a comparison of scales. The fits drew independent noise.
+
+| Study and task | Updates after the first | First encoder weight (%) | Mean absolute distance from 50% (percentage points) | Largest relative change in either encoder SD (%) |
+|---|---:|---:|---:|---:|
+| Initial movie | 115 | 49.59–50.51 | 0.153 | 0.509 |
+| Initial sound | 345 | 49.44–50.59 | 0.149 | 0.595 |
+| Initial acted emotion | 345 | 49.39–50.60 | 0.165 | 0.620 |
+| Additional movie | 1,380 | 49.34–50.73 | 0.168 | 0.736 |
+| Additional sound | 6,900 | 49.28–50.74 | 0.155 | 0.750 |
+
+Each fit started at equal shares. The table covers updates 2–24 of the adaptive arm, with five movie initializations and three per rotation for sound and acted emotion in the initial comparison. Additional runs used 60 starts per task and five rotations for sound. These are dependent steps within existing fits. The small changes limit conclusions about rules that would reallocate substantially more weight. The fixed 60/40 control changes the larger noise standard deviation by 11.80% relative to equal allocation.
+
+Run `python3 -B fema-stress/shares.py` from the repository root. This retrospective audit checks the weights against all three recorded scales and the single-fit accounting. It prints the equal, fixed, smoothed and four-step calibration follow-ups separately where available. It excludes the unprotected calibration stage, native split learning, client sorting and omission, and other exploratory conditions. The step ledgers contain the applied weights and scales. They cannot independently reproduce the preceding gradient vectors or the actual noise draws.
+
 ## What changed under stress
 
 - **Allocation.** Smoothing reduced movie micro-F1 by 0.32 points relative to equal allocation (−0.60 to −0.05) and changed sound accuracy by +0.10 points (−0.05 to +0.24). These are descriptive intervals among many contrasts.

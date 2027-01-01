@@ -88,6 +88,7 @@ def main():
         print("PASS 16 base CSV copies, allocation curves, timing and paired statistics")
         sensitivity(tmp)
         print("PASS six blocks, validation controls and influence estimates")
+    print(run(STRESS, "shares.py").splitlines()[-1])
     print(run(SECONDARY, "check.py", "results").strip())
     run(SECONDARY, "test_checks.py", "results/records.jsonl.gz")
     run(SECONDARY, "composition.py")
