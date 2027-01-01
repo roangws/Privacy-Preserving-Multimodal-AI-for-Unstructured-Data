@@ -178,6 +178,37 @@ def verify(rows, events):
     return results
 
 
+def joint_costs(events):
+    """Retrospective accounting for the two jointly clipped networks only."""
+    attention = 4 * (8 + 1) * 8 + (8 + 1) * 16 + (16 + 1) * 8 + 2 * 2 * 8
+    # Seven integration blocks share weights across directions. One server block.
+    trunk = 2 * (48 + 1) * 16 + 8 * attention + 2 * (8 + 1) * 8 + 2 * 8
+    costs = {}
+    for task, classes in (("movie", 23), ("sound", 223)):
+        width = {"joint": 2 * 49 * 32 + 33 * classes, "matched": trunk + 9 * classes}
+        expected = {(u, a, i) for u in units if u[0] == task
+                    for a in width for i in range(1, 25)}
+        traffic = defaultdict(int)
+        for e in events:
+            a = e["arm"]
+            if e["task"] != task or a not in width:
+                continue
+            u = key(e)
+            expected.remove((u, a, int(e["step"])))
+            assert int(e["blocks"]) == math.ceil(width[a] / 4096)
+            assert abs(float(e["sd"]) ** 2 - 75) < 1e-10
+            up, down = int(e["upload"]), int(e["reply"])
+            assert up > down > 0
+            traffic[u, a] += up + down
+        assert not expected
+        pairs = [u for u in units if u[0] == task]
+        ratios = [traffic[u, "matched"] / traffic[u, "joint"] for u in pairs]
+        # E[||Z||^2] = dimension * variance before division by fit size.
+        costs[task] = (len(pairs), width["matched"], width["joint"],
+                       width["matched"] / width["joint"], st.median(ratios))
+    return costs
+
+
 if __name__ == "__main__":
     assert __debug__
     if len(sys.argv) == 2:
@@ -214,6 +245,9 @@ if __name__ == "__main__":
                 raise ValueError("Accepted invalid " + k)
             data[i][k] = old
         print("Rejected three corrupted controls")
+    for task, (pairs, alt, compact, noise, payload) in joint_costs(events).items():
+        print(f"{task} joint clipping: {pairs} pairs, {alt}/{compact} parameters, "
+              f"expected squared noise ratio {noise:.3f}, median payload ratio {payload:.3f}")
     for x in summary:
         print(
             x["task"],

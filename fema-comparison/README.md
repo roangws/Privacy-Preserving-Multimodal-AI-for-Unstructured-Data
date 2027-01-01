@@ -36,6 +36,17 @@ The final two rows share a training bound but differ in architecture and clippin
 
 The frequency rule has access to unprotected calibration labels and no fitting records. Each repeat used the same 2,519 movies or the same five sound rotations. The shifted test rotates the two inputs together by one position while keeping labels and client slots fixed. It is one diagnostic permutation, not a significance test. Intervals use Student t quantiles for paired differences averaged over rotations within seed. The first summary subtracts each arm from adaptive FEMA. The repeat summary subtracts each arm from jointly clipped compact FEMA. The limits are conditional on the records and approximate normality. No correction for multiple exploratory comparisons was made. Rank2 gives twice the credited membership pairs with half credit for ties. An adaptive10 event in repeat-steps.csv repeats that fit's maximum addition error. Other events report the actual step maximum.
 
+## Why the matched networks have different costs
+
+This retrospective check uses only the two jointly clipped arms of the [diagnostic repeats](repeat-steps.csv). Both used variance 75 for each coordinate of each client's noise before division by training size. For a noise vector with d coordinates, the expected squared norm is 75d. A common single-fit bound therefore permits different total squared noise magnitudes. These ratios do not describe the adaptive or personalized split procedures.
+
+| Task | Paired fits | Shared alternative parameters | Compact FEMA parameters | Expected squared noise norm ratio | Median payload ratio |
+|---|---:|---:|---:|---:|---:|
+| Movie | 10 | 6,735 | 3,895 | 1.729 | 2.000 |
+| Sound | 15 | 8,535 | 10,495 | 0.813 | 1.000 |
+
+Both ratios divide the shared alternative by compact FEMA. For each fit, sum serialized client uploads and aggregate replies over 24 updates. The median uses paired ratios by seed and rotation, with no charge for key setup or transport. Each CKKS block holds up to 4,096 coordinates. Movie training used two blocks versus one per client. Both sound networks required three. The sound ratio rounds to 1.000. These counts do not measure runtime or establish why the predictive scores differed. Run `python3 -B diagnostics.py` to check all 1,200 updates.
+
 ## Reproduction
 
 Run from this directory. The first two commands require only Python 3.12 and the immutable base records. All verification runs require assertions enabled.
