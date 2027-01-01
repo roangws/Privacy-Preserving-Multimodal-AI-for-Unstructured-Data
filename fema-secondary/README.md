@@ -9,6 +9,14 @@ Use Python 3.12 from the repository root. To reconstruct the paired estimates fr
 
 No original media, third-party packages or network access are needed for these checks. They verify arithmetic and the aggregate record structure. They cannot reconstruct models, prove which inputs were used, or establish a privacy guarantee.
 
+## Optional check with the original feature caches
+
+With the two authorized caches described below and NumPy 2.6.0, verify the evaluation groups without retraining. From the repository root run
+
+    python3 -B fema-secondary/eligibility.py "$FEMA_TRAIN_DEV" "$SOUND_CACHE"
+
+This rebuilds the six splits and checks all 3,414 movie and sound label counts against [the class totals](../fema-comparison/labels.csv). It then checks the 60 recorded denominators for within-label swaps. The check cannot reconstruct individual predictions or establish which model generated them.
+
 ## Retraining
 
 Use fema-checks/real/requirements.txt and the same caches as the [sensitivity study](../fema-stress/REPLAY.md). Set FEMA_TRAIN_DEV and SOUND_CACHE to the authorized input files and SCRATCH to an empty working directory. Keep each run in its own directory. Run
