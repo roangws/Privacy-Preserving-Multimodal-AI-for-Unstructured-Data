@@ -20,3 +20,7 @@ For the first N consecutive complete blocks, export and check the aggregate reco
     python3 fema-stress/verify.py "$SCRATCH/results" --blocks "$N"
 
 These commands reproduce the design and recompute scores from the saved counts. Fresh noise draws and encryption vary. Initializations pair models, without pairing noise draws. The two-sided intervals use Student t critical values with N times ten minus one degrees of freedom. A positive difference favors the left condition for utility. For AUC it means a higher fraction of correctly ranked pairs. Intermediate blocks are progress records and never determine when to stop or which arms to include.
+
+## Additional sensitivity checks
+
+After the protocol was fixed, while the first block was underway, we added descriptive influence checks. Execute python3 fema-stress/influence.py fema-stress/results --blocks N on a copy of the released results to rebuild influence.csv. Drop one initialization at a time, and for sound also drop one rotation at a time. A separate percentile bootstrap draws 20,000 paired samples of initialization means with replacement (Python random seed 1001843). All rotations travel together within each sampled initialization. These checks assess dependence on particular runs and partitions of the same records. They cannot establish generalization. The constant-prediction fraction counts fits giving a single distinct prediction on intact evaluation inputs. Positive intact-minus-perturbed scores indicate that changing the input reduced the observed score.
