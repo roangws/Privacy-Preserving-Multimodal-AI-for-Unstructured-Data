@@ -1,0 +1,8 @@
+condition,mean_accuracy_pct
+Equal allocation,1.254
+Adaptive allocation,1.288
+Corrected allocation,1.228
+Most frequent calibration label,1.642
+"Clipped, encrypted, no noise",25.394
+"Clipped, direct, no noise",25.398
+"Unclipped, direct, no noise",28.746

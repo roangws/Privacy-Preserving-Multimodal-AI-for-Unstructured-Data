@@ -2,6 +2,15 @@
 
 The main comparison asks whether adaptive allocation improves prediction over equal allocation at the same single-fit privacy bound. Use the [matched comparison](fema-checks/rebuild/README.md) for this question. The [earlier movie](fema-checks/real/README.md) and [sound](fema-checks/sound/README.md) experiments used different procedures. Their higher scores cannot measure the cost of privacy on their own.
 
+## Additional sound comparisons
+
+For the [training controls and frozen classifiers](fema-allocation/SYNTHESIS.md), run these checks separately from the earlier verifier. Both work offline with Python 3.12. The second requires NumPy and also checks the allocation records and the distributed covariance.
+
+    python3 -B fema-allocation/synthesis.py
+    python3 -B fema-allocation/synthesis.py --full
+
+The [allocation protocol](fema-allocation/PLAN.md) defines the new test subset. The [noise controls](fema-allocation/sound-noise/README.md), [stopped sweep](fema-allocation/sound-ladder/README.md), [one-step head](fema-allocation/head-only/README.md), [distributed update](fema-allocation/distributed/README.md) and [frozen-score comparisons](fema-allocation/fusion/README.md) document what changed in each follow-up. The same test sources recur throughout.
+
 ## Check the released evidence
 
 Start here for the complete set of checks. The root README and its component audit cover the earlier experiments. The separate pilot scores are excluded. The movie converter checks array shapes and digests against the input manifest in the pilot folder.

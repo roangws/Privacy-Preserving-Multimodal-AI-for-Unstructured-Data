@@ -1,0 +1,8 @@
+rule,correct,accuracy_pct,holm_p_vs_video
+Audio alone,37,6.75,
+Video alone,239,43.61,
+Equal mixture,202,36.86,
+Learned mixture,215,39.23,
+Confidence rule,238,43.43,1.0000
+90% video,242,44.16,1.0000
+Joint vector,253,46.17,0.0865

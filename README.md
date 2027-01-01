@@ -4,6 +4,12 @@
 
 [Verification log](fema-checks/LOG.md) · [Data and column definitions](fema-checks/data/README.md) · [All component checks](fema-checks/README.md)
 
+## Why did sound accuracy fall?
+
+[Matched training controls and frozen classifiers](fema-allocation/SYNTHESIS.md) · [Training table](fema-allocation/sound-controls.csv) · [Frozen scores](fema-allocation/frozen-scores.csv)
+
+On 548 VGGSound test sources, removing training noise raised accuracy by 24.106 percentage points. Switching from encrypted to direct addition without noise changed accuracy by 0.004 points. Adaptive allocation showed no reliable gain over equal allocation. A separate frozen joint classifier reached 46.17% versus 43.61% for video alone (adjusted p = 0.0865). This comparison does not establish a benefit from FEMA training.
+
 ## How does FEMA compare with a recent multimodal split-learning system?
 
 [Cross-framework comparison](fema-comparison/README.md) · [100 allocation follow-up fits and timing checks](fema-followup/README.md)
