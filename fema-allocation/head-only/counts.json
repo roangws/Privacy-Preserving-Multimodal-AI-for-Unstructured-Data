@@ -1,0 +1,29 @@
+{
+  "cap": 0.25,
+  "checked_sum": true,
+  "classes": 223,
+  "clients": 10,
+  "fit": 4229,
+  "rotation": 1,
+  "scores": {
+    "audio": {
+      "correct": 11,
+      "distinct": 4
+    },
+    "compact32": {
+      "correct": 4,
+      "distinct": 40
+    },
+    "joint": {
+      "correct": 12,
+      "distinct": 4
+    },
+    "video": {
+      "correct": 9,
+      "distinct": 6
+    }
+  },
+  "sigma": 1.0206207261596576,
+  "steps": 1,
+  "test": 548
+}
