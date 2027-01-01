@@ -1,0 +1,302 @@
+{
+  "checked_sum": true,
+  "clients": 10,
+  "fit": 2820,
+  "gate_clip": 0.07,
+  "head_clip": 0.24,
+  "independent_sd": 0.3608439182435161,
+  "pair_sd": 0.6750771560841522,
+  "previous_fit": 4229,
+  "scores": {
+    "audio": {
+      "correct": 37,
+      "distinct": 82
+    },
+    "distributed": {
+      "audio_weight": 0.41564300050098807,
+      "fusion": {
+        "correct": 215,
+        "distinct": 165
+      },
+      "gains": 21,
+      "linear": {
+        "correct": 10,
+        "distinct": 3
+      },
+      "losses": 8
+    },
+    "equal": {
+      "correct": 202,
+      "distinct": 157
+    },
+    "simulated_independent": [
+      {
+        "audio_weight": 0.417135731177938,
+        "fusion": {
+          "correct": 215,
+          "distinct": 165
+        },
+        "gains": 21,
+        "linear": {
+          "correct": 9,
+          "distinct": 4
+        },
+        "losses": 8
+      },
+      {
+        "audio_weight": 0.41618593256197245,
+        "fusion": {
+          "correct": 215,
+          "distinct": 165
+        },
+        "gains": 21,
+        "linear": {
+          "correct": 14,
+          "distinct": 4
+        },
+        "losses": 8
+      },
+      {
+        "audio_weight": 0.4133429933073721,
+        "fusion": {
+          "correct": 216,
+          "distinct": 166
+        },
+        "gains": 22,
+        "linear": {
+          "correct": 10,
+          "distinct": 12
+        },
+        "losses": 8
+      },
+      {
+        "audio_weight": 0.41220922397972704,
+        "fusion": {
+          "correct": 216,
+          "distinct": 166
+        },
+        "gains": 22,
+        "linear": {
+          "correct": 10,
+          "distinct": 6
+        },
+        "losses": 8
+      },
+      {
+        "audio_weight": 0.412206533897018,
+        "fusion": {
+          "correct": 216,
+          "distinct": 166
+        },
+        "gains": 22,
+        "linear": {
+          "correct": 9,
+          "distinct": 8
+        },
+        "losses": 8
+      },
+      {
+        "audio_weight": 0.4147364434449636,
+        "fusion": {
+          "correct": 216,
+          "distinct": 165
+        },
+        "gains": 22,
+        "linear": {
+          "correct": 5,
+          "distinct": 6
+        },
+        "losses": 8
+      },
+      {
+        "audio_weight": 0.4185904995237518,
+        "fusion": {
+          "correct": 215,
+          "distinct": 165
+        },
+        "gains": 21,
+        "linear": {
+          "correct": 9,
+          "distinct": 7
+        },
+        "losses": 8
+      },
+      {
+        "audio_weight": 0.4131413938820434,
+        "fusion": {
+          "correct": 216,
+          "distinct": 166
+        },
+        "gains": 22,
+        "linear": {
+          "correct": 8,
+          "distinct": 7
+        },
+        "losses": 8
+      },
+      {
+        "audio_weight": 0.4167894826121818,
+        "fusion": {
+          "correct": 215,
+          "distinct": 165
+        },
+        "gains": 21,
+        "linear": {
+          "correct": 9,
+          "distinct": 4
+        },
+        "losses": 8
+      },
+      {
+        "audio_weight": 0.4146179130004946,
+        "fusion": {
+          "correct": 216,
+          "distinct": 165
+        },
+        "gains": 22,
+        "linear": {
+          "correct": 15,
+          "distinct": 7
+        },
+        "losses": 8
+      },
+      {
+        "audio_weight": 0.41282195086857476,
+        "fusion": {
+          "correct": 216,
+          "distinct": 166
+        },
+        "gains": 22,
+        "linear": {
+          "correct": 10,
+          "distinct": 5
+        },
+        "losses": 8
+      },
+      {
+        "audio_weight": 0.4125330290763166,
+        "fusion": {
+          "correct": 216,
+          "distinct": 166
+        },
+        "gains": 22,
+        "linear": {
+          "correct": 9,
+          "distinct": 3
+        },
+        "losses": 8
+      },
+      {
+        "audio_weight": 0.4161398231012797,
+        "fusion": {
+          "correct": 215,
+          "distinct": 165
+        },
+        "gains": 21,
+        "linear": {
+          "correct": 4,
+          "distinct": 6
+        },
+        "losses": 8
+      },
+      {
+        "audio_weight": 0.4171147735555411,
+        "fusion": {
+          "correct": 215,
+          "distinct": 165
+        },
+        "gains": 21,
+        "linear": {
+          "correct": 9,
+          "distinct": 8
+        },
+        "losses": 8
+      },
+      {
+        "audio_weight": 0.41284376238977516,
+        "fusion": {
+          "correct": 216,
+          "distinct": 166
+        },
+        "gains": 22,
+        "linear": {
+          "correct": 8,
+          "distinct": 26
+        },
+        "losses": 8
+      },
+      {
+        "audio_weight": 0.41262476252637387,
+        "fusion": {
+          "correct": 216,
+          "distinct": 166
+        },
+        "gains": 22,
+        "linear": {
+          "correct": 13,
+          "distinct": 11
+        },
+        "losses": 8
+      },
+      {
+        "audio_weight": 0.41327194734020284,
+        "fusion": {
+          "correct": 216,
+          "distinct": 166
+        },
+        "gains": 22,
+        "linear": {
+          "correct": 11,
+          "distinct": 13
+        },
+        "losses": 8
+      },
+      {
+        "audio_weight": 0.40952564436548583,
+        "fusion": {
+          "correct": 218,
+          "distinct": 167
+        },
+        "gains": 24,
+        "linear": {
+          "correct": 4,
+          "distinct": 10
+        },
+        "losses": 8
+      },
+      {
+        "audio_weight": 0.41636626394372517,
+        "fusion": {
+          "correct": 215,
+          "distinct": 165
+        },
+        "gains": 21,
+        "linear": {
+          "correct": 12,
+          "distinct": 5
+        },
+        "losses": 8
+      },
+      {
+        "audio_weight": 0.4155087857807834,
+        "fusion": {
+          "correct": 215,
+          "distinct": 165
+        },
+        "gains": 21,
+        "linear": {
+          "correct": 11,
+          "distinct": 9
+        },
+        "losses": 8
+      }
+    ],
+    "video": {
+      "correct": 239,
+      "distinct": 180
+    }
+  },
+  "source_overlap": 0,
+  "steps": 1,
+  "test": 548
+}
