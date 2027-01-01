@@ -12,6 +12,26 @@ Across 60 paired starts per task, the adaptive rule scored 37.80 versus 37.84 fo
 
 Adaptive allocation won 29 of 60 comparisons on movies and 30 of 60 on sound. The 60-start bootstrap intervals include zero. For sound the mean difference changes sign when some rotations are left out. We retained the original comparisons and used the full planned sample regardless of interim outcomes.
 
+## How much did four updates add?
+
+The unprotected initializer scored 52.22 movie micro-F1 and 43.33% sound accuracy. From that same starting model, either rule added about 0.14 movie points and 0.05 sound percentage points. The intervals for the direct adaptive versus equal comparison include zero on both tasks.
+
+| First condition minus second | Movie micro-F1 points [95% interval] | Sound percentage points [95% interval] | Movie thresholds lower / same / higher |
+|---|---:|---:|---:|
+| Four adaptive updates vs. calibration alone | +0.137 [+0.068, +0.206] | +0.053 [+0.028, +0.078] | 7/44/9 |
+| Four equal updates vs. calibration alone | +0.136 [+0.071, +0.200] | +0.054 [+0.025, +0.083] | 10/44/6 |
+| Four adaptive vs. four equal updates | +0.001 [-0.073, +0.075] | -0.001 [-0.033, +0.031] | 7/42/11 |
+| Adaptive vs. equal from scratch | -0.044 [-0.305, +0.217] | -0.007 [-0.141, +0.128] | 12/28/20 |
+| Smoothed vs. equal from scratch | -0.320 [-0.595, -0.045] | +0.097 [-0.048, +0.242] | 14/31/15 |
+
+Each contrast includes all 60 paired initializations. The five sound rotations are averaged within each initialization. The paired t intervals describe variation in training on the same examples and are unadjusted for multiple comparisons. Smoothing reduced movie micro-F1 on average. It did not show a clear benefit on sound.
+
+The calibration model used 24 unprotected steps on 1,500 movie labels or one sound calibration fold. The four encrypted steps used a new optimizer and the same conditional cost for one fit as the 24-step comparison from scratch. This calculation excludes the calibration records. See the [initial protocol](../fema-checks/rebuild/START.md) and [additional checks](README.md).
+
+We checked movie thresholds retrospectively. Each model used a threshold chosen separately from 0.10 to 0.50 in steps of 0.05, with ties resolved toward the higher threshold. After calibration, all three models used the same 500 held-out calibration labels for threshold choice. From scratch, they used all 2,000. The last column compares the first condition's threshold with the second's. For example, the adaptive and equal thresholds differed in 18 of 60 four-step comparisons. In the separate five-start study, each rule changed the threshold in two of five runs relative to the initializer. We retained all pairs. The movie scores include threshold selection, so these results do not isolate the effect of weight changes at a common cutoff. Sound uses the highest-scoring class.
+
+Run `python3 -B fema-stress/calibration.py` from the repository root to verify this table against the [stored contrasts](results/summary.csv) and aggregate counts. The records do not contain individual scores needed to repeat threshold selection or evaluate a different cutoff.
+
 ## How far did allocation move?
 
 The adaptive rule could assign 35% to 65% of the two encoders’ combined weight to the first encoder (plot or audio). It stayed close to 50%. Across the 35 two-input fits in the original multiplier-10 comparison, neither encoder’s noise standard deviation departed from its equal-allocation value by more than 0.63%. This is a comparison of scales. The fits drew independent noise.
