@@ -4,6 +4,12 @@
 
 [Verification log](fema-checks/LOG.md) · [Data and column definitions](fema-checks/data/README.md) · [All component checks](fema-checks/README.md)
 
+## How does FEMA compare with a recent multimodal split-learning system?
+
+[Cross-framework comparison](fema-comparison/README.md) · [100 allocation follow-up fits and timing checks](fema-followup/README.md)
+
+The new comparison adds 80 fits and 100 diagnostic repeats on movie and sound data. We implemented the full single-task split procedure and separately compared networks under the same idealized training bound. A feature-free rule scored 39.44 movie micro-F1. All ten repeats of the shared alternative assigned one genre set to every movie within each fit. The compact model varied its predictions but did not beat the constant rule on average. These results limit what a higher aggregate score can establish. The original split protocol has no verified matching budget.
+
 ## How much utility remains at a matched privacy bound?
 
 [New 180-fit comparison](fema-checks/rebuild/README.md) · [Aggregate results](fema-checks/rebuild/summary.csv) · [Privacy calculation](fema-checks/rebuild/PROTOCOL.md)
