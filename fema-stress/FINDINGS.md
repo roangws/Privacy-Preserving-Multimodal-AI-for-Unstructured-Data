@@ -1,4 +1,31 @@
-# FEMA stress checks in progress
+# FEMA stress checks, six complete blocks
+
+## Primary result
+
+Across 60 paired starts per task, the adaptive rule scored 37.80 versus 37.84 for equal allocation on movie micro-F1, and 2.90% versus 2.91% on sound accuracy. Neither planned interval establishes an advantage. This does not establish equivalence. The data, projections and evaluation records were reused. The differences below average five sound rotations within each initialization.
+
+| Cumulative starts per task | Adaptive minus equal on movies (points, 95% t interval) | Adaptive minus equal on sound (percentage points, 95% t interval) |
+|---|---:|---:|
+| 40 | −0.02 (−0.35 to +0.32) | −0.04 (−0.20 to +0.13) |
+| 50 | −0.04 (−0.34 to +0.26) | −0.02 (−0.17 to +0.14) |
+| 60 | −0.04 (−0.31 to +0.22) | −0.01 (−0.14 to +0.13) |
+
+Adaptive allocation won 29 of 60 comparisons on movies and 30 of 60 on sound. The 60-start bootstrap intervals include zero. For sound the mean difference changes sign when some rotations are left out. We retained the original comparisons and used the full planned sample regardless of interim outcomes.
+
+## What changed under stress
+
+- **Allocation.** Smoothing reduced movie micro-F1 by 0.32 points relative to equal allocation (−0.60 to −0.05) and changed sound accuracy by +0.10 points (−0.05 to +0.24). These are descriptive intervals among many contrasts.
+- **Observer.** A single pooled noise draw improved on ten independent draws by 6.21 movie points and 10.63 sound points. This comparison requires an operator trusted to see unperturbed inputs. The difference cannot be attributed to the adaptive rule.
+- **Initialization.** The unprotected calibration model scored 52.22 and 43.33. Four adaptive updates added only 0.14 and 0.05 points, respectively. The initial model accounts for most of the resulting score.
+- **Inputs.** Shifting plots or posters separately reduced adaptive micro-F1 by 2.34 or 1.69 points. Even with intact inputs, the feature-free genre list beat adaptive FEMA on all 60 starts (39.44 versus 37.80). The corresponding sound baseline scored 3.29%, above adaptive FEMA on 50 of 60 rotation-averaged starts. Dependence on inputs alone does not imply useful performance.
+- **Clients.** With label sorting, adaptive minus equal was −0.21 and −0.03 points. With rotating noise-only slots it was +0.12 and −0.04 points. All four intervals contain zero. When everyone contributes, sorting alone leaves the summed clipped signal unchanged at fixed weights. Apparent differences under full participation can reflect fresh noise. Reassignment by label is outside the fixed-slot guarantee.
+- **Checks.** We verified 360 split and initialization combinations, 3,960 model conditions and 63,360 encrypted sums. The largest absolute discrepancy was below 5.71 × 10⁻⁸. The lower-loss AUC difference was +0.005 movie and −0.043 sound percentage points. Neither this diagnostic nor numerical agreement establishes confidentiality.
+
+Per fixed split, the six eligible noisy training transcripts per start contribute a nominal 6 × 60 × 0.12 = 43.2 in rho under the stated observer and fixed-role assumptions. This excludes data-dependent grouping, unprotected calibration, scoring, diagnostics and other experiments. There is no combined privacy guarantee for the release.
+
+[Full contrasts](results/summary.csv) · [Influence checks](results/influence.csv) · [Protocol](README.md) · [Verification](REPLAY.md)
+
+## Interim observations retained for audit
 
 ## Block 1 of 6
 
