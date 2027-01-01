@@ -1,0 +1,4 @@
+study,task,metric,left,right,positive,negative,ties,p_sign,p_holm
+primary,movie,utility,adaptive10,uniform10,1,4,0,0.375,1.0
+primary,sound,utility,adaptive10,uniform10,2,1,0,1.0,1.0
+primary,emotion,utility,adaptive10,uniform10,2,1,0,1.0,1.0

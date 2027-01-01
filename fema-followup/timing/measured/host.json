@@ -1,0 +1,18 @@
+{
+  "cpu": "Apple M5 Pro",
+  "ram": "68719476736",
+  "cores": "18",
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "python": "3.12.13",
+  "numpy": "2.6.0",
+  "torch": "2.16.0",
+  "tenseal": "0.3.18",
+  "threads": 1,
+  "source_sha256": {
+    "aggregate.py": "1be786630ba08b2ee1af80cf86db054135c6a0a5ac832762e05596b940624444",
+    "rebuild/run.py": "9579eabbe65600526f18a26dbca5e5f1a417e0ca905025e2f49491604adca29a",
+    "real/study.py": "26cde121c5ed90beedd26c2fcc4f0ffbf825130d6876d5632092e06bf6101e3f",
+    "sound/train.py": "0f47fd7ccee852ff4d6fbfee2a7229abdff63bdef4843ecad91f40edad56dbe6",
+    "real/requirements.txt": "fc1389acc24a6e700fd87e4da364de3ad854d7609d237663459479dd3da86b51"
+  }
+}

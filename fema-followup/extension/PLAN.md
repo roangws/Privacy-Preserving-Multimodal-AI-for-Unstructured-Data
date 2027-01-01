@@ -1,0 +1,7 @@
+# Additional comparison, fixed before fitting on 31 December 2026
+
+This is a post hoc sensitivity analysis. Use the fixed MM-IMDb and VGGSound splits, initial parameters, calibration, loss, optimizer, 24 updates, ten simulated clients and scoring from fema-checks/rebuild/run.py at 6abde9122c31608fabcf43e340f8c674117804ee. Keep all five movie seeds and all three seeds in each of five sound rotations. No selection on evaluation outcomes. No CREMA-D retuning.
+
+Add multipliers 6 and 8 to the existing 4 and 10 for encrypted uniform and adaptive allocation. Add a matched static allocation at multiplier 10 using the alpha-split idea in Luque, López and Sant (arXiv:2609.11762v1, Eqs. 12–13). Use alpha 0.5 for the two encoders together and the other half for the classifier. Allocate within each pool by parameter count. This is a record-level adaptation of their allocation principle. It does not reproduce their speech model or client-level privacy. Fix the total clipping radius at sqrt(3) times 0.25 to match the existing joint cap. Each coordinate gets Gaussian standard deviation 2 times this radius times 10 before division by sample size. Use new independent noise in every fit.
+
+Primary measures remain movie micro-F1 and sound top-1 accuracy. Report all 100 fits, paired differences, directional consistency and descriptive dispersion. The original evaluation examples have already informed the research questions. These are exploratory results without an independent confirmation cohort. The training guarantee is per fit only.
