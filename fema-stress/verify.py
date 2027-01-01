@@ -7,6 +7,7 @@ import math
 from pathlib import Path
 from statistics import mean, stdev
 
+SUMMARY_HEADER = "task left right seeds mean_left mean_right difference lower95 upper95 wins ties losses".split()
 ARMS = "equal adaptive smooth pooled initial warm_equal warm_adaptive skew_equal skew_adaptive omit_equal omit_adaptive".split()
 VIEWS = "intact zero_a zero_b shift_a shift_b shift_both".split()
 SIZES = {"movie": [[11000, 2000, 2519]], "sound": [[4229, 1410, 1410]]*3+
@@ -126,6 +127,12 @@ def summarize(records, blocks):
     return output
 
 
+def verify_summary(stream, rows):
+    reader = csv.reader(stream)
+    check(next(reader, None) == SUMMARY_HEADER, "summary header mismatch")
+    check(list(reader) == [list(map(str, row)) for row in rows], "summary mismatch")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("folder", type=Path)
@@ -156,10 +163,10 @@ def main():
                 path.write_bytes(gzip.compress(payload, mtime=0))
         with summary.open("w",newline="") as f:
             writer = csv.writer(f,lineterminator="\n")
-            writer.writerow("task left right seeds mean_left mean_right difference lower95 upper95 wins ties losses".split())
+            writer.writerow(SUMMARY_HEADER)
             writer.writerows(rows)
-    with summary.open() as f:
-        check(list(csv.reader(f))[1:] == [list(map(str,row)) for row in rows], "summary mismatch")
+    with summary.open(newline="") as f:
+        verify_summary(f, rows)
     fits = [a for row in records for a in row["results"].values()]
     print("Verified", len(records), "units,", len(fits), "conditions,", sum(a["encrypted_steps"] for a in fits),
           "encrypted steps, max error", max(a["max_error"] for a in fits))

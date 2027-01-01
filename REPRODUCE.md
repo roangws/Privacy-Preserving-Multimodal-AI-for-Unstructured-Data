@@ -4,6 +4,8 @@ The main comparison asks whether adaptive allocation improves prediction over eq
 
 ## Check the released evidence
 
+Start here for the complete set of checks. The root README and its component audit cover the earlier experiments. The separate pilot scores are excluded. The movie converter checks array shapes and digests against the input manifest in the pilot folder.
+
 From the repository root, use Python 3.12 with assertions enabled and the files as distributed. No third-party packages, data downloads or training are needed.
 
     python3 -B verify_fema.py
@@ -15,11 +17,19 @@ The last line should read `PASS FEMA aggregate replay and conditional training l
 | Matched training, initialization and emotion | [180 matched fits](fema-checks/rebuild/fits.csv), [calibration controls](fema-checks/rebuild/START.md), [105 CREMA-D fits](fema-checks/crema/README.md) |
 | Alternative architecture and constant predictions | [80 comparisons and 100 diagnostic repeats](fema-comparison/README.md) |
 | Four bounds, statistical uncertainty and costs | [Allocation results](fema-followup/README.md), [paired intervals](fema-followup/stats/README.md), [local timing](fema-followup/timing/README.md) |
-| Sixty paired starts per task | [Plan](fema-stress/README.md), [differences and intervals](fema-stress/results/summary.csv), [findings](fema-stress/FINDINGS.md) |
-| Ten further starts per task | [Exploratory design](fema-secondary/PLAN.md), [all contrasts](fema-secondary/results/contrasts.csv), [findings](fema-secondary/FINDINGS.md) |
+| Sixty additional paired starts each for movies and sound | [Plan](fema-stress/README.md), [differences and intervals](fema-stress/results/summary.csv), [findings](fema-stress/FINDINGS.md) |
+| Ten further starts each for movies and sound | [Exploratory design](fema-secondary/PLAN.md), [all contrasts](fema-secondary/results/contrasts.csv), [findings](fema-secondary/FINDINGS.md) |
 | Scope of the privacy calculation | [Training ledger and observer assumptions](fema-secondary/COMPOSITION.md) |
 
-In the 60-start analysis the columns after the two arm names give the number of starts, both means, adaptive minus equal, the two conditional 95% interval limits, wins, ties and losses. The differences were −0.04 movie micro-F1 points and −0.01 percentage points for sound accuracy. Both intervals included zero. The five sound rotations were averaged within each start. The same evaluation records were reused. The results establish neither superiority nor equivalence.
+### Read the paired results
+
+The [60-start summary](fema-stress/results/summary.csv) contains 80 comparisons for each of two tasks. Each row reports the number of starts, the two means, **left minus right**, the conditional 95% interval and counts of positive differences, ties and negative differences. The sound estimates average the five rotations within each start. The verifier checks the column order and all 160 rows against the recorded counts.
+
+For the allocation question, select rows with `left=adaptive` and `right=equal`. The movie difference was −0.04 micro-F1 points and the sound difference was −0.01 percentage points. Both intervals included zero. The comparisons reuse the same evaluation records and establish neither superiority nor equivalence.
+
+Other rows answer different questions. For example, `adaptive` minus `adaptive.zero_a` measures the intact score minus the score with the first input removed at evaluation. For `adaptive.auc` minus `equal.auc`, a positive value means that the loss-based observer ranked fitting examples above evaluation examples more often. This measures ranking by a specific observer and cannot establish privacy.
+
+The [sensitivity findings](fema-stress/FINDINGS.md) also report the [realized shares](fema-stress/shares.py), [effect of calibration](fema-stress/calibration.py) and [simulated omissions](fema-stress/participation.py). The additional tests were exploratory and the intervals are unadjusted.
 
 The script checks counts, summaries, copied inputs, recorded numerical errors, timing ratios, paired estimates and conditional training costs. Recomputed statistical and influence tables allow absolute and relative roundoff of 1e-12. The checks cannot establish which examples were used to fit a model or independently recover individual predictions. The training calculation assumes replacement of one fixed fitting record and a specified observer. It excludes unprotected calibration and does not cover the full release.
 
