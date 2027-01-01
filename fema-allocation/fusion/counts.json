@@ -1,0 +1,79 @@
+{
+  "gate_open": 185,
+  "outputs": 223,
+  "pairs": {
+    "private": {
+      "confidence": {
+        "changed": 84,
+        "gains": 33,
+        "losses": 10
+      },
+      "dominant": {
+        "changed": 175,
+        "gains": 45,
+        "losses": 18
+      },
+      "joint": {
+        "changed": 172,
+        "gains": 54,
+        "losses": 16
+      }
+    },
+    "video": {
+      "confidence": {
+        "changed": 114,
+        "gains": 13,
+        "losses": 14
+      },
+      "dominant": {
+        "changed": 35,
+        "gains": 7,
+        "losses": 4
+      },
+      "joint": {
+        "changed": 99,
+        "gains": 25,
+        "losses": 11
+      }
+    }
+  },
+  "represented": 202,
+  "scores": {
+    "audio": {
+      "correct": 37,
+      "distinct": 82,
+      "macro_recall_pct": 6.125255382681124
+    },
+    "confidence": {
+      "correct": 238,
+      "distinct": 173,
+      "macro_recall_pct": 45.41882759704542
+    },
+    "dominant": {
+      "correct": 242,
+      "distinct": 183,
+      "macro_recall_pct": 46.81557441458432
+    },
+    "equal": {
+      "correct": 202,
+      "distinct": 157,
+      "macro_recall_pct": 39.94303001728744
+    },
+    "joint": {
+      "correct": 253,
+      "distinct": 180,
+      "macro_recall_pct": 47.872072921577875
+    },
+    "private": {
+      "correct": 215,
+      "distinct": 165,
+      "macro_recall_pct": 41.98098381266698
+    },
+    "video": {
+      "correct": 239,
+      "distinct": 180,
+      "macro_recall_pct": 45.269134056262764
+    }
+  },
+  "test": 548
+}

@@ -1,0 +1,18 @@
+{
+  "confidence": {
+    "changes": 0,
+    "chunks": 30,
+    "max_error": 1.5259251529009532e-08,
+    "reply_bytes": 9941142,
+    "seconds": 0.224545625038445,
+    "upload_bytes": 19886731
+  },
+  "dominant": {
+    "changes": 0,
+    "chunks": 30,
+    "max_error": 1.6079138021041217e-08,
+    "reply_bytes": 9938371,
+    "seconds": 0.22061437484808266,
+    "upload_bytes": 19885065
+  }
+}
