@@ -1,0 +1,5 @@
+readout,correct,distinct,macro_recall_pct,fusion_gains,fusion_losses,two_sided_exact_p
+fusion,215,165,41.980984,0,0,1
+equal,202,157,39.943030,21,8,0.02411954477
+audio,37,82,6.125255,186,8,3.576648881e-45
+video,239,180,45.269134,23,47,0.005582667351
