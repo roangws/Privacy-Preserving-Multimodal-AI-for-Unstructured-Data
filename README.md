@@ -92,3 +92,7 @@ python3 fema-checks/audit.py
 ~~~
 
 The [component protocols](fema-checks/README.md) explain how to repeat the numerical experiments with their pinned dependencies. The [separate pilot archive](local-pilot/README.md) has a different model and scope. Its scores are excluded from FEMA.
+
+## Code reuse
+
+Original FEMA research software is available under the [MIT license](LICENSE). See [scope and exclusions](CODE-LICENSING.md) for third-party materials and datasets.
