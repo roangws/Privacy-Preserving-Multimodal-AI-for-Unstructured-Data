@@ -1,0 +1,13 @@
+# Can audio help when the video prediction is uncertain?
+
+These are three exploratory evaluation-only comparisons for the compact FEMA sound study. The prior results on these 548 VGGSound sources are known. Fix all rules before scoring, retain all outcomes, and do not tune on this subset. Use the same 223 class-name vectors, cosine scores and test examples as the [distributed-noise study](../distributed/README.md). Keep the first maximum for ties.
+
+1. **Confidence gate.** When the difference between the two largest video cosine scores is at most 0.01, use the earlier differentially private audio weight and its complementary video weight. Otherwise use video alone. The gap is a heuristic, not a calibrated probability.
+2. **Video-dominant average.** Use fixed weights of 90% video and 10% audio on every example.
+3. **Joint representation.** Score the public shard's existing eg2_av vector for the same earliest test clip of each source against the same class vectors. Require exact agreement with both separately loaded modality vectors and labels. No joint vectors from the fitting pool enter the comparison.
+
+Compare each method to video alone (239 correct) and the earlier private fusion (215 correct). Report correct counts, accuracy, macro recall over represented classes, distinct outputs, changed predictions, paired wins and losses, and two-sided exact McNemar tests. Apply Holm correction across the three primary video comparisons and separately across the secondary private fusion comparisons. Require higher accuracy and adjusted p below 0.05 to report evidence of improvement within this sample. No noninferiority claim from a null result. All other previous scores are descriptive.
+
+Use no new private training or calibration. The only learned input from the two recent fits is the already released audio weight. This postprocessing adds zero training cost under the previous fixed-slot assumptions. The historical exclusions, limits on collusion and lack of a guarantee for test examples still apply. Accuracy cannot demonstrate security.
+
+As a functional check, compare the two weighted sums to locally decrypted CKKS sums of separately encrypted weighted scores, using an addition process with only a public context. Compute the gate locally before encryption. Check all 548 by 223 entries, maximum absolute difference below 1e-5, and report any changes in the predicted class. Record elapsed wall time and payload size for this check. The joint vector is scored locally and has no two-stream addition. No training, key material, features or item-level outputs are published.
