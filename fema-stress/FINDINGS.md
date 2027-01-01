@@ -48,6 +48,20 @@ Each fit started at equal shares. The table covers updates 2–24 of the adaptiv
 
 Run `python3 -B fema-stress/shares.py` from the repository root. This retrospective audit checks the weights against all three recorded scales and the single-fit accounting. It prints the equal, fixed, smoothed and four-step calibration follow-ups separately where available. It excludes the unprotected calibration stage, native split learning, client sorting and omission, and other exploratory conditions. The step ledgers contain the applied weights and scales. They cannot independently reproduce the preceding gradient vectors or the actual noise draws.
 
+## What did simulated omissions change?
+
+The ten groups had unequal sizes. We sorted by sound class or first positive genre index, placing movies without a positive label last. We zeroed the clipped sums of groups 0 and 5 in step one, groups 1 and 6 in step two, and so on, repeating after five steps. Each group contributed its fitting signal in 19 or 20 of 24 steps. All ten still sent independent noise. These are scheduled omissions in a simulation. We did not measure network failures.
+
+| Fitting records | Contributing records in the first five steps, repeated cyclically |
+| ---: | --- |
+| 11,000 movies | 9,600 / 9,200 / 8,800 / 8,400 / 8,000 |
+| 4,229 sound clips | 3,692 / 3,537 / 3,382 / 3,230 / 3,075 |
+| 4,230 sound clips | 3,692 / 3,538 / 3,384 / 3,230 / 3,076 |
+
+We divided the noisy sum by the contributing record count, which ranged from 72.7% to 87.3% of the full count. For equal allocation, the standard deviation of each noise coordinate in the averaged update was therefore 1.15 to 1.38 times its value with full participation. Omissions changed both the label mix and the noise level. We cannot attribute a score difference to either effect alone.
+
+Run `python3 fema-stress/participation.py` from the repository root to reconstruct the schedule from recorded group sizes, check noise scales and verify six paired estimates in the summary. Counts follow from the simulation code. The event logs contain the number of messages, not the number of contributing records. The label-based reassignment precludes applying the fixed-slot privacy bound to these runs.
+
 ## What changed under stress
 
 - **Allocation.** Smoothing reduced movie micro-F1 by 0.32 points relative to equal allocation (−0.60 to −0.05) and changed sound accuracy by +0.10 points (−0.05 to +0.24). These are descriptive intervals among many contrasts.
