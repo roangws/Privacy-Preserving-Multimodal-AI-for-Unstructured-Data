@@ -23,6 +23,44 @@ In the 60-start analysis the columns after the two arm names give the number of 
 
 The script checks counts, summaries, copied inputs, recorded numerical errors, timing ratios, paired estimates and conditional training costs. Recomputed statistical and influence tables allow absolute and relative roundoff of 1e-12. The checks cannot establish which examples were used to fit a model or independently recover individual predictions. The training calculation assumes replacement of one fixed fitting record and a specified observer. It excludes unprotected calibration and does not cover the full release.
 
+## Prepare data for a new run
+
+Use Python 3.12 and an empty private directory outside the checkout. Obtain each input under the provider's terms. The commands below assume a POSIX shell, NumPy 2.6.0 and h5py 3.16.0. Replace the example input directory with the absolute path to your local files. The generated caches contain record-level data. Keep them private.
+
+### Movie features
+
+Use the [MM-IMDb project](https://github.com/johnarevalo/gmu-mmimdb) release of multimodal_imdb.hdf5. The [local converter](prepare_movie.py) checks the training and development boundaries and all four array digests in the [input manifest](local-pilot/input-checks.json). It reads only the first 18,160 rows of the identifiers, genres, plot vectors and poster vectors. The later selection starts from the 15,552 training rows. The development rows allow verification against the archived digests. No official test rows are selected.
+
+    set -eu
+    umask 077
+    INPUT="/absolute/path/to/authorized/inputs"
+    work=$(mktemp -d)
+    export FEMA_TRAIN_DEV="$work/movie.npz"
+    python3 -B prepare_movie.py "$INPUT/multimodal_imdb.hdf5" "$FEMA_TRAIN_DEV"
+    python3 -B prepare_movie.py --check "$FEMA_TRAIN_DEV"
+
+With an existing cache, set FEMA_TRAIN_DEV to its path and run only the last command. The converter was tested by round-tripping the retained arrays through a local HDF5 fixture with the expected split fields. This did not independently verify a fresh download.
+
+### Sound features
+
+Use samples.json and vggsound.csv from the two revisions listed in the [sound protocol](fema-checks/sound/PLAN.md). The preparation script checks the file digests before selecting records. Continue from the repository root in the same shell.
+
+    export SOUND_CACHE="$work/sound.npz"
+    export CACHE="$SOUND_CACHE"
+    python3 -B fema-checks/sound/prepare.py "$INPUT/samples.json" "$INPUT/vggsound.csv" "$SOUND_CACHE" > "$work/selection.json"
+    diff -u fema-checks/sound/selection.json "$work/selection.json"
+    python3 -B fema-secondary/eligibility.py "$FEMA_TRAIN_DEV" "$SOUND_CACHE"
+
+The last command checks 3,414 counts and 60 swap denominators. Two independently prepared sound caches should agree on all six arrays. File timestamps need not match.
+
+### Acted emotion
+
+Follow the [CREMA-D workflow](fema-checks/crema/README.md) in a separate private directory. It uses a specific Git LFS revision and FFmpeg 7.1 on macOS. Run check_rotations.py after extracting features so it checks exclusions, cached targets and actor separation. Running it before that step checks only metadata. This is a separate scripted emotion experiment. No empirical IEMOCAP result is included.
+
+### What was checked locally
+
+Rebuilding the sound cache from both source files reproduced every stored array for 7,049 sources. Rebuilding the CREMA-D inventory reproduced the manifest. All 14,864 retained source files matched their recorded digests before the duration exclusions. The cached labels matched the 90 emotion counts by class, rotation and role. These checks did not repeat media decoding or model fitting.
+
 ## Repeat training separately
 
-Obtain the original features or recordings under their providers' terms. Follow the [base experiment](fema-checks/rebuild/README.md), [sensitivity](fema-stress/REPLAY.md) and [mechanism](fema-secondary/README.md) instructions. Keep source records and new outputs in separate private directories. Fresh training draws new noise and can produce different scores. The [figure instructions](fema-followup/README.md) list the extra plotting dependencies. CREMA-D is a separate scripted emotion experiment. No empirical IEMOCAP result is included.
+Install the [training dependencies](fema-checks/real/requirements.txt). The independent rdp_check.py additionally needs the [accounting dependencies](fema-checks/accounting/requirements.txt). The [split comparison](fema-comparison/README.md) uses its own [requirements](fema-comparison/requirements.txt). Use a fresh output directory for each experiment. Follow the [base experiment](fema-checks/rebuild/README.md), [sensitivity](fema-stress/REPLAY.md) and [mechanism](fema-secondary/README.md) instructions. Fresh training draws new noise and can produce different scores. The [figure instructions](fema-followup/README.md) list the extra plotting dependencies.
